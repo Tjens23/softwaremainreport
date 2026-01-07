@@ -1,0 +1,171 @@
+\chapter{Concept Location}
+To locate the concepts related to the change request, a combination of dynamic and static analysis was used. First, the existing editor functionality most similar to the requested feature was exercised using the IDE debugger (Concept Location Lab), starting from the controller layer (tools and commands) and stepping into the domain classes that implement the behavior. Dynamic analysis made it possible to see which classes and methods were actually executed when interacting with the UI feature that most closely resembles the new requirement. After identifying an initial set of classes at runtime, static analysis was applied using the IDE's search and navigation features. This included text search (similar to grep) for relevant keywords in class and method names, as well as dependency navigation (e.g. "Find usages", "Go to definition") to follow call chains and inheritance relationships. The initial concept set was documented as required in the Concept Location Lab by listing the domain classes and their responsibilities.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{|p{0.5cm}|p{3.3cm}|p{3.7cm}|p{6.5cm}|}
+\hline
+\# & \textbf{Domain classes} & \textbf{Tool used} & \textbf{Comments} \\
+\hline
+1 & \texttt{Image\-Format\-Registry} &  search for ``open image PNG JPEG format'' & Registry that manages image format providers using SPI pattern. Initializes PNG and JPEG providers in static block. \\
+\hline
+2 & \texttt{Image\-Format\-Provider} & Read file from search results & Interface defining contract for image format handlers. Provides methods for format metadata and creating input/\hspace{0pt}output formats. \\
+\hline
+3 & \texttt{Png\-Format\-Provider} & Read file from search results & Concrete provider for PNG format. Returns ``png'' extension, ``image/\hspace{0pt}png'' MIME type, and creates Image\-Input\-Format for reading PNG files. \\
+\hline
+4 & \texttt{Jpeg\-Format\-Provider} & Read file from search results & Concrete provider for JPEG format. Supports both ``jpg'' and ``jpeg'' extensions with ``image/\hspace{0pt}jpeg'' MIME type. Creates Image\-Input\-Format for reading JPEG files. \\
+\hline
+5 & \texttt{Image\-Input\-Format} &  search results & Implements Input\-Format interface using javax.\hspace{0pt}imageio.\hspace{0pt}ImageIO. Reads image files and creates Image\-Holder\-Figure instances with loaded images. \\
+\hline
+6 & \texttt{Image\-Holder\-Figure} & Read file following references & Interface for figures that hold editable image contents. Defines methods load\-Image(File), load\-Image(Input\-Stream), get\-Buffered\-Image(). \\
+\hline
+7 & \texttt{Image\-Figure} & Read file following references & Default implementation of Image\-Holder\-Figure. Stores Buffered\-Image and renders it within specified bounds. Used as prototype for image loading. \\
+\hline
+8 & \texttt{View} & Grep search for ``class View'' in app package & Interface representing a document view in the application. Provides read(URI, format) method for loading documents including images into the view. \\
+\hline
+9 & \texttt{Open\-Application\-File\-Action} &  search results & Action that handles opening files including images. Calls view.\hspace{0pt}read(uri) to load the file content using appropriate Input\-Format. \\
+\hline
+\end{tabular}
+\caption{The list of all the domain classes visited during concept location.}
+\end{table}
+
+\section{Review section: Basic Steps of the search of Concept Location}
+Concept location is the process of identifying which parts of the source code implement a specific feature or concept. For our user story about opening PNG and JPEG images, here are the basic steps:
+
+\subsection{Steps Applied to Our User Story:}
+
+\begin{enumerate}
+    \item \textbf{Formulate a Query}: Start with keywords from the user story
+    \begin{itemize}
+        \item Keywords: ``open'', ``PNG'', ``JPEG'', ``image'', ``format''
+    \end{itemize}
+
+    \item \textbf{Search the Codebase}: Use grep or IDE search to find occurrences
+    \begin{itemize}
+        \item Found: \texttt{ImageFormatProvider}, \texttt{ImageFormatRegistry}, \texttt{PngFormatProvider}, \texttt{JpegFormatProvider}
+    \end{itemize}
+
+    \item \textbf{Browse Results}: Examine search results to identify relevant code
+    \begin{itemize}
+        \item Located in: \texttt{jhotdraw-core/src/main/java/org/jhotdraw/draw/io/}
+    \end{itemize}
+
+    \item \textbf{Trace Dependencies}: Follow relationships between classes
+    \begin{itemize}
+        \item \texttt{ImageFormatRegistry} $\rightarrow$ uses $\rightarrow$ \texttt{ImageFormatProvider}
+        \item \texttt{PngFormatProvider} $\rightarrow$ implements $\rightarrow$ \texttt{ImageFormatProvider}
+        \item \texttt{JpegFormatProvider} $\rightarrow$ implements $\rightarrow$ \texttt{ImageFormatProvider}
+        \item Both providers $\rightarrow$ create $\rightarrow$ \texttt{ImageInputFormat}
+        \item \texttt{ImageInputFormat} $\rightarrow$ uses $\rightarrow$ \texttt{ImageHolderFigure}
+    \end{itemize}
+
+    \item \textbf{Verify Understanding}: Confirm the located code matches the concept
+    \begin{itemize}
+        \item \texttt{ImageFormatRegistry} manages format providers via SPI pattern
+        \item \texttt{isFormatSupported("png")} and \texttt{isFormatSupported("jpg")} return \texttt{true}
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[ht]
+    \includegraphics[width=\textwidth]{images/image.png}
+\end{figure}
+
+
+
+\section{Difference between Grep and Dependency Search}
+
+\textbf{Grep Search:}
+\begin{itemize}
+    \item \textbf{Definition:} Text-based pattern matching that searches for literal strings or regular expressions in source code
+    \item \textbf{Advantages:}
+    \begin{itemize}
+        \item Fast and efficient for finding specific keywords, method names, or patterns
+        \item Can search across all files simultaneously
+        \item Useful when you know the exact term you're looking for
+        \item Good for finding usage patterns (e.g., all places where ``PNG'' or ``ImageIO'' appear)
+    \end{itemize}
+    \item \textbf{Disadvantages:}
+    \begin{itemize}
+        \item Returns many false positives if search terms are too generic
+        \item Doesn't understand code structure or semantics
+        \item May miss relevant code that uses different terminology
+        \item Requires manual filtering of results
+    \end{itemize}
+\end{itemize}
+
+\textbf{Dependency Search:}
+\begin{itemize}
+    \item \textbf{Definition:} Following class relationships, inheritance, interfaces, method calls, and imports to trace code flow
+    \item \textbf{Advantages:}
+    \begin{itemize}
+        \item Provides understanding of how components interact
+        \item Reveals the architectural structure
+        \item Helps find all related classes in a feature implementation
+        \item More precise - follows actual code relationships
+    \end{itemize}
+    \item \textbf{Disadvantages:}
+    \begin{itemize}
+        \item More time-consuming - must examine each class individually
+        \item Requires understanding of the codebase structure
+        \item Can miss loosely coupled components
+        \item May lead down irrelevant paths if starting point is wrong
+    \end{itemize}
+\end{itemize}
+
+\textbf{In my analysis:} I used grep to quickly find PNG/JPEG references, then used dependency search to understand how \texttt{ImageFormatRegistry}, \texttt{ImageFormatProvider}, \texttt{ImageInputFormat}, and \texttt{ImageHolderFigure} work together.
+
+
+\section{Differences Between Dynamic and Static Analysis}
+
+\subsection{Static Analysis}
+\begin{itemize}
+    \item \textbf{Definition:} Examining source code without executing the program
+    \item \textbf{Characteristics:}
+    \begin{itemize}
+        \item Analyzes code structure, syntax, and relationships at rest
+        \item Uses tools like IDE features, grep, AST parsers, code readers
+        \item Examines all possible execution paths theoretically
+    \end{itemize}
+    \item \textbf{Advantages:}
+    \begin{itemize}
+        \item Can analyze entire codebase quickly
+        \item Doesn't require running the application
+        \item Can find potential issues in rarely executed code paths
+        \item No need for test data or environment setup
+    \end{itemize}
+    \item \textbf{Disadvantages:}
+    \begin{itemize}
+        \item Cannot observe runtime behavior
+        \item May not understand dynamic features (reflection, polymorphism)
+        \item Cannot see actual data flow or state changes
+        \item May report false positives for dead code
+    \end{itemize}
+\end{itemize}
+
+\subsection{Dynamic Analysis}
+\begin{itemize}
+    \item \textbf{Definition:} Observing program behavior during execution
+    \item \textbf{Characteristics:}
+    \begin{itemize}
+        \item Uses debugging, tracing, profiling, logging during runtime
+        \item Observes actual execution paths with real data
+        \item Can set breakpoints and inspect variables
+    \end{itemize}
+    \item \textbf{Advantages:}
+    \begin{itemize}
+        \item Shows actual behavior and data flow
+        \item Reveals runtime polymorphism and dynamic dispatch
+        \item Can observe how components interact in practice
+        \item Helps understand complex control flow
+    \end{itemize}
+    \item \textbf{Disadvantages:}
+    \begin{itemize}
+        \item Only covers executed code paths
+        \item Requires running environment and test data
+        \item Time-consuming to trace through execution
+        \item May miss rarely executed paths
+        \item Requires application to be in working state
+    \end{itemize}
+\end{itemize}
+
+\textbf{In my concept location:} I used static analysis exclusively - reading source code, following imports and class references, examining method signatures, and understanding the design through code structure without executing JHotDraw. This was appropriate because the code was well-structured and the image loading feature was clearly documented.

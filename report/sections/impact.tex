@@ -1,0 +1,67 @@
+\chapter{Impact Analysis}
+
+\subsection{Reflections on the Purpose of Impact Analysis}
+
+Impact analysis is a critical phase in software maintenance and evolution that helps identify which components of a system will be affected by a proposed change. For the user story \textit{"As a user, I want to be able to open various formats (PNG, JPEG) so I can work on top of my previous work"}, the purpose of impact analysis is to:
+
+\begin{itemize}
+    \item \textbf{Assess the scope of implementation}: Determine which packages, classes, and methods need to be created, modified, or remain unchanged to support PNG and JPEG image format opening.
+    \item \textbf{Identify dependencies}: Understand how the image loading feature integrates with existing components such as the application framework, view management, and file I/O system.
+    \item \textbf{Minimize unintended consequences}: Ensure that adding image format support doesn't break existing functionality or violate architectural principles.
+    \item \textbf{Estimate effort and risk}: Provide information for planning the implementation by understanding how many components are involved and their complexity.
+    \item \textbf{Guide testing strategy}: Identify all affected components to ensure comprehensive testing coverage.
+\end{itemize}
+
+In the JHotDraw framework, this feature was implemented using a provider pattern with Service Provider Interface (SPI), which demonstrates good extensibility design. The impact analysis revealed that the implementation is well-contained within specific packages, with clear separation of concerns.
+
+\subsection{The Impact Analysis Process}
+
+The impact analysis process for implementing PNG and JPEG image format support in JHotDraw followed these steps:
+
+\begin{enumerate}
+    \item \textbf{Concept Location}: Identified the core classes and packages involved in image format handling through semantic search and code exploration. Located \texttt{ImageFormatRegistry}, \texttt{ImageFormatProvider}, and related classes in the \texttt{org.jhotdraw.draw.io} package.
+    
+    \item \textbf{Dependency Analysis}: Traced the relationships between components:
+    \begin{itemize}
+        \item \texttt{ImageFormatRegistry} manages format providers
+        \item \texttt{PngFormatProvider} and \texttt{JpegFormatProvider} implement \texttt{ImageFormatProvider}
+        \item Both providers create \texttt{ImageInputFormat} instances
+        \item \texttt{ImageInputFormat} uses \texttt{ImageHolderFigure} to store loaded images
+        \item \texttt{ImageFigure} implements \texttt{ImageHolderFigure}
+    \end{itemize}
+    
+    \item \textbf{Interface Examination}: Analyzed the contracts defined by interfaces (\texttt{ImageFormatProvider}, \texttt{InputFormat}, \texttt{ImageHolderFigure}) to ensure proper implementation.
+    
+    \item \textbf{Integration Point Identification}: Located where the image loading feature connects to the application layer through \texttt{OpenFileAction} and the \texttt{View} interface's \texttt{read()} method.
+    
+    \item \textbf{Change Classification}: Categorized each visited class as \textit{Unchanged}, \textit{Propagating}, or \textit{Changed} based on its role in the feature implementation.
+\end{enumerate}
+
+\subsection{Package Analysis}
+
+\begin{table}[ht]
+\centering
+\caption{The list of all the packages visited during impact analysis.}
+\begin{tabular}{|p{4cm}|p{1.2cm}|p{3cm}|p{6cm}|}
+\hline
+\textbf{Package name} & \textbf{\# of classes} & \textbf{Tool used} & \textbf{Comments} \\
+\hline
+\texttt{org.jhotdraw.\-draw.io} & 5 & Semantic search, file reading & Core package for image format handling. Contains the registry (\textit{Changed}), provider interface (\textit{Propagating}), concrete providers for PNG/\hspace{0pt}JPEG (\textit{Changed}), and \texttt{Image\-Input\-Format} (\textit{Changed}). This package implements the SPI pattern for extensible format support. \\
+\hline
+\texttt{org.jhotdraw.\-draw.figure} & 2 & Dependency following, read file & Contains figure classes for displaying images. \texttt{Image\-Holder\-Figure} interface (\textit{Propagating}) defines the contract for image-containing figures. \texttt{Image\-Figure} (\textit{Unchanged}) is the concrete implementation that holds and renders \texttt{Buffered\-Image} objects loaded by the input format. \\
+\hline
+\texttt{org.jhotdraw.\-app.action.file} & 1 & Semantic search, grep & Application-level file operations package. \texttt{Open\-File\-Action} (\textit{Unchanged}) handles user file selection and delegates to the view's read method. Uses the format registry to filter file types in the chooser dialog. \\
+\hline
+\texttt{org.jhotdraw.\-api.app} & 1 & Dependency following, grep & Application API package defining core abstractions. \texttt{View} interface (\textit{Propagating}) provides the \texttt{read(URI, Input\-Format)} method that integrates image loading into the document framework. Acts as the bridge between UI actions and I/\hspace{0pt}O operations. \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Key Observations}
+
+\begin{itemize}
+    \item \textbf{Extensibility}: The use of the provider pattern and SPI allows new image formats to be added without modifying existing code, following the Open-Closed Principle.
+    \item \textbf{Separation of Concerns}: Image format handling is cleanly separated into the \texttt{draw.io} package, while figure representation is in \texttt{draw.figure}, and user interaction is in \texttt{app.action}.
+    \item \textbf{Limited Impact}: The feature implementation is well-contained, with most changes in the \texttt{org.jhotdraw.draw.io} package. Existing components primarily serve as propagation points or remain unchanged.
+    \item \textbf{Interface-Driven Design}: Heavy use of interfaces (\texttt{ImageFormatProvider}, \texttt{InputFormat}, \texttt{ImageHolderFigure}, \texttt{View}) promotes loose coupling and testability.
+\end{itemize}

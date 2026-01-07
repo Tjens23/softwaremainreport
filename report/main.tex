@@ -1,0 +1,53 @@
+\documentclass{report}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{totcount}
+
+% Create and register counter for characters
+\newcounter{chars}
+\regtotcounter{chars}
+
+% Configure listings for Java
+\lstset{
+    language=Java,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{red},
+    numberstyle=\tiny\color{gray},
+    numbers=left,
+    numbersep=8pt,
+    tabsize=4,
+    showspaces=false,
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    captionpos=b,
+    backgroundcolor=\color{lightgray!10},
+    xleftmargin=15pt,
+    xrightmargin=5pt,
+    framexleftmargin=10pt
+}
+
+\begin{document}
+\title{Software Maintenance Report}
+\author{Your Name}
+\date{\today}
+\maketitle  
+\tableofcontents
+\include{sections/ChangeRequest}
+\include{sections/ConceptLocation}
+\include{sections/impact}
+\include{sections/refactoring}
+
+% Bibliography
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,393 @@
+\chapter{Refactoring Patterns and Code Smells}
+
+\section{Code Smell Identification}
+
+During the analysis of the JHotDraw image format feature for the user story \textit{"As a user, I want to be able to open various formats (PNG, JPEG) so I can work on top of my previous work"}, several code smells were identified that triggered the need for refactoring according to principles from \textit{Refactoring to Patterns} by Joshua Kerievsky \cite{kerievsky2004refactoring}.
+
+\subsection{Code Smell 1: Duplicate Code}
+
+\textbf{File:} \texttt{jhotdraw-core/src/main/java/org/jhotdraw/draw/io/ImageInputFormat.java}
+
+\textbf{Location:}
+\begin{itemize}
+    \item Method: \texttt{read(File file, Drawing drawing, boolean replace)} at lines 135--150
+    \item Method: \texttt{read(InputStream in, Drawing drawing, boolean replace)} at lines 157--166
+    \item Method: \texttt{read(Transferable t, Drawing drawing, boolean replace)} at lines 226--231
+\end{itemize}
+
+\textbf{Description:} The \texttt{read()} method contains duplicated logic for setting canvas dimensions and adding figures to the drawing. This code appears in three separate overloaded methods:
+
+\begin{lstlisting}[language=Java, caption={Duplicate code in ImageInputFormat}]
+// In read(File file, Drawing drawing, boolean replace) - Lines 145-150
+if (replace) {
+    drawing.removeAllChildren();
+    drawing.set(CANVAS_WIDTH, figure.getBounds().width);
+    drawing.set(CANVAS_HEIGHT, figure.getBounds().height);
+}
+drawing.basicAdd(figure);
+
+// In read(InputStream in, Drawing drawing, boolean replace) - Lines 160-166
+if (replace) {
+    drawing.removeAllChildren();
+    drawing.set(CANVAS_WIDTH, figure.getBounds().width);
+    drawing.set(CANVAS_HEIGHT, figure.getBounds().height);
+}
+drawing.basicAdd(figure);
+
+// In read(Transferable t, Drawing drawing, boolean replace) - Lines 226-231
+if (replace) {
+    drawing.removeAllChildren();
+    drawing.set(CANVAS_WIDTH, figure.getBounds().width);
+    drawing.set(CANVAS_HEIGHT, figure.getBounds().height);
+}
+drawing.addAll(list);
+\end{lstlisting}
+
+\textbf{Symptoms:}
+\begin{itemize}
+    \item Same conditional logic repeated in three separate methods
+    \item Nearly identical canvas dimension setting code (6 lines duplicated)
+    \item Maintenance burden: changes must be made in multiple places
+    \item Violates the DRY (Don't Repeat Yourself) principle
+\end{itemize}
+
+\subsection{Code Smell 2: Long Method}
+
+\textbf{File:} \texttt{jhotdraw-core/src/main/java/org/jhotdraw/draw/io/ImageInputFormat.java}
+
+\textbf{Location:} Method \texttt{read(Transferable t, Drawing drawing, boolean replace)}, lines 192--234
+
+\textbf{Description:} The method handling transferable data is too long (42 lines) and performs multiple responsibilities: flavor detection, data extraction, image conversion, figure creation, and drawing modification.
+
+\begin{lstlisting}[language=Java, caption={Long method with multiple responsibilities - Lines 192-234}]
+@Override
+public void read(Transferable t, Drawing drawing, boolean replace)
+        throws UnsupportedFlavorException, IOException {
+    // 1. Find appropriate data flavor (Lines 194-207, 14 lines)
+    DataFlavor importFlavor = null;
+    SearchLoop:
+    for (DataFlavor flavor : t.getTransferDataFlavors()) {
+        if (DataFlavor.imageFlavor.match(flavor)) {
+            importFlavor = flavor;
+            break SearchLoop;
+        }
+        for (String mimeType : mimeTypes) {
+            if (flavor.isMimeTypeEqual(mimeType)) {
+                importFlavor = flavor;
+                break SearchLoop;
+            }
+        }
+    }
+
+    // 2. Extract and convert data (Lines 208-217, 10 lines)
+    Object data = t.getTransferData(importFlavor);
+    Image img = null;
+    if (data instanceof Image) {
+        img = (Image) data;
+    } else if (data instanceof InputStream) {
+        img = ImageIO.read((InputStream) data);
+    }
+    if (img == null) {
+        throw new IOException("Unsupported data format " + importFlavor);
+    }
+
+    // 3. Create figure and set bounds (Lines 218-225, 8 lines)
+    ImageHolderFigure figure = (ImageHolderFigure) prototype.clone();
+    figure.setBufferedImage(Images.toBufferedImage(img));
+    figure.setBounds(
+            new Point2D.Double(0, 0),
+            new Point2D.Double(
+                    figure.getBufferedImage().getWidth(),
+                    figure.getBufferedImage().getHeight()));
+
+    // 4. Update drawing (Lines 226-234, 9 lines)
+    LinkedList<Figure> list = new LinkedList<>();
+    list.add(figure);
+    if (replace) {
+        drawing.removeAllChildren();
+        drawing.set(CANVAS_WIDTH, figure.getBounds().width);
+        drawing.set(CANVAS_HEIGHT, figure.getBounds().height);
+    }
+    drawing.addAll(list);
+}
+\end{lstlisting}
+
+\textbf{Symptoms:}
+\begin{itemize}
+    \item Method exceeds 40 lines (threshold for long method smell is typically 20-30 lines)
+    \item Cyclomatic complexity of 7 (high complexity indicates multiple decision points)
+    \item Four distinct responsibilities mixed together
+    \item Multiple levels of abstraction mixed together
+    \item Difficult to test individual responsibilities in isolation
+    \item Hard to understand the method's primary purpose at a glance
+    \item Contains nested loops with labeled break statements
+\end{itemize}
+
+\subsection{Code Smell 3: Primitive Obsession}
+
+\textbf{File:} \texttt{jhotdraw-core/src/main/java/org/jhotdraw/draw/io/ImageFormatRegistry.java}
+
+\textbf{Location:}
+\begin{itemize}
+    \item Static initializer block: lines 19--28
+    \item Method: \texttt{isFormatSupported(String extension)} at lines 96--107
+    \item Throughout the class: usage of primitive String arrays for extensions
+\end{itemize}
+
+\textbf{Description:} The registry uses primitive strings and arrays without encapsulating the concept of ``format support'' or ``format metadata.'' File extensions are handled as raw strings without type safety or domain logic encapsulation.
+
+\begin{lstlisting}[language=Java, caption={Primitive obsession in format handling}]
+// Static initializer - Lines 19-28
+static {
+    // Register default providers
+    registerProvider(new PngFormatProvider());
+    registerProvider(new JpegFormatProvider());
+
+    // Load additional providers via SPI
+    ServiceLoader<ImageFormatProvider> loader =
+        ServiceLoader.load(ImageFormatProvider.class);
+    for (ImageFormatProvider provider : loader) {
+        registerProvider(provider);
+    }
+}
+
+// Method with nested loops iterating over primitive arrays - Lines 96-107
+public static boolean isFormatSupported(String extension) {
+    String ext = extension.toLowerCase();  // Manual normalization
+    for (ImageFormatProvider provider : providers) {  // O(n) iteration
+        for (String supported : provider.getFileExtensions()) {  // O(m) iteration
+            if (supported.equalsIgnoreCase(ext)) {  // String comparison
+                return true;
+            }
+        }
+    }
+    return false;  // O(n*m) time complexity
+}
+
+// Interface method returning primitive array - ImageFormatProvider.java
+public interface ImageFormatProvider {
+    String[] getFileExtensions();  // Primitive array return type
+    String[] getMimeTypes();       // No encapsulation
+}
+\end{lstlisting}
+
+\textbf{Symptoms:}
+\begin{itemize}
+    \item String arrays used instead of domain objects (e.g., \texttt{String[]} for file extensions)
+    \item No encapsulation of format extension handling logic
+    \item Repeated iteration patterns (nested loops in multiple places)
+    \item Lack of type safety for format identifiers
+    \item Manual case-insensitive comparison logic scattered throughout
+    \item O(n*m) performance due to nested loops instead of using efficient data structures
+    \item No validation of extension format (e.g., checking for dots, empty strings)
+    \item Primitive string comparison instead of domain-specific equality
+\end{itemize}
+
+
+
+\subsection{Rationale for Refactoring}
+
+\subsubsection{Why Is It Good to Do the Refactoring?}
+
+The planned refactorings improve the codebase in several important ways:
+
+\begin{enumerate}
+    \item \textbf{Maintainability}: By eliminating duplicate code, future changes only need to be made once, reducing the risk of inconsistencies and bugs.
+    
+    \item \textbf{Readability}: Extracting methods with descriptive names makes the code self-documenting. A developer can understand \texttt{findCompatibleFlavor()} without reading its implementation.
+    
+    \item \textbf{Testability}: Smaller, focused methods are easier to unit test. We can test flavor finding, data extraction, and canvas updating independently.
+    
+    \item \textbf{Extensibility}: The \texttt{FormatExtension} class provides a place to add format-specific behavior (e.g., validation, normalization) without modifying existing code.
+    
+    \item \textbf{Single Responsibility Principle}: Each method has one clear purpose, making the codebase more modular and easier to reason about.
+    
+    \item \textbf{Reduced Cognitive Load}: Developers don't need to understand implementation details when reading high-level methods, allowing them to work at the appropriate level of abstraction.
+\end{enumerate}
+
+\subsection{Refactoring Strategy}
+
+The refactoring strategy follows the principles from \textit{Refactoring to Patterns} \cite{kerievsky2004refactoring}, emphasizing safe, incremental changes:
+
+\subsubsection{Step 1: Ensure Test Coverage}
+
+Before any refactoring begins:
+\begin{enumerate}
+    \item Verify existing tests pass (found in \texttt{ImageFormatBDDTest.java})
+    \item Add additional tests if coverage gaps exist
+    \item Establish a baseline for regression testing
+\end{enumerate}
+
+\subsection{Step 2: Apply Compose Method}
+
+\textbf{Approach:} Break down long methods into smaller, well-named methods that work at the same level of abstraction.
+
+\begin{enumerate}
+    \item Start with the simplest extraction: \texttt{updateCanvasSize()}
+    \item Run tests to ensure behavior unchanged
+    \item Extract \texttt{findCompatibleFlavor()}
+    \item Run tests again
+    \item Continue with other extractions
+\end{enumerate}
+
+This follows the pattern: \textit{Extract Method} $\rightarrow$ \textit{Test} $\rightarrow$ \textit{Repeat}
+
+\subsection{Step 3: Introduce Value Objects}
+
+\textbf{Approach:} Replace primitives with domain objects using the Introduce Parameter Object refactoring.
+
+\begin{enumerate}
+    \item Create \texttt{FormatExtension} class with minimal functionality
+    \item Add factory methods to existing code that still use strings
+    \item Gradually migrate callers to use the new class
+    \item Remove backward-compatibility methods once migration is complete
+\end{enumerate}
+
+This is a gradual transformation, not a big-bang rewrite.
+
+\subsection{Step 4: Continuous Integration}
+
+After each small refactoring:
+\begin{itemize}
+    \item Run all tests
+    \item Commit changes with descriptive messages
+    \item Review code for any introduced issues
+    \item Proceed to next refactoring only if tests pass
+\end{itemize}
+
+\subsubsection{Applied Refactorings from \cite{kerievsky2004refactoring}}
+
+The following refactorings from Kerievsky's catalog were applied or planned:
+
+\begin{table}[h]
+\centering
+\caption{Refactorings applied to the image format feature}
+\begin{tabular}{|p{4cm}|p{10cm}|}
+\hline
+\textbf{Refactoring} & \textbf{Reasoning} \\
+\hline
+\textbf{Compose Method} & The \texttt{read(Transferable...)} method was too long and performed multiple responsibilities at different abstraction levels. Breaking it into smaller methods (findCompatibleFlavor, extractImageFromTransferable, addFigureToDrawing) creates code that's easier to understand and maintain. Each method now does one thing well. \\
+\hline
+\textbf{Extract Method} & Duplicate canvas dimension setting code appeared in multiple places. Extracting it into \texttt{updateCanvasSize()} eliminates duplication and provides a single point of change for this behavior. \\
+\hline
+\textbf{Introduce Parameter Object} & The proliferation of string-based extension handling created primitive obsession. The \texttt{FormatExtension} class encapsulates format extension behavior, providing type safety and a natural home for extension-related operations. \\
+\hline
+\textbf{Replace Conditional with Polymorphism} & While not fully implemented in this phase, the provider pattern already uses polymorphism to handle different formats. Each format provider (PNG, JPEG) implements the same interface, avoiding conditional logic based on format type. \\
+\hline
+\textbf{Move Embellishment to Decorator} & The SPI-based registration system in \texttt{ImageFormatRegistry} allows formats to be added dynamically without modifying core code, following the Open-Closed Principle. This is a form of the Decorator pattern where new capabilities (formats) can be added without changing existing code. \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Review Questions}
+
+\subsection{1. What is the definition of Refactoring?}
+
+Refactoring is the process of changing a software system's internal structure without altering its external behavior. As defined by Martin Fowler and emphasized in \cite{kerievsky2004refactoring}, refactoring improves code design through small, behavior-preserving transformations. 
+
+Key characteristics of refactoring:
+\begin{itemize}
+    \item \textbf{Behavior-preserving}: The system's functionality remains unchanged
+    \item \textbf{Incremental}: Changes are made in small, safe steps
+    \item \textbf{Test-supported}: Each refactoring is verified by running tests
+    \item \textbf{Design-improving}: The goal is better structure, not new features
+\end{itemize}
+
+In the context of our image format feature, refactoring means restructuring the \texttt{ImageInputFormat} class to be more maintainable without changing how it loads PNG and JPEG images.
+
+\subsection{2. What are Refactoring Patterns?}
+
+Refactoring patterns, as described by Kerievsky \cite{Ker05}, are recipes for applying design patterns through systematic refactoring steps. Unlike traditional patterns (which describe what to build), refactoring patterns describe \textit{how to get there} from existing code.
+
+A refactoring pattern consists of:
+\begin{itemize}
+    \item \textbf{Motivation}: Code smells that indicate the need for change
+    \item \textbf{Mechanics}: Step-by-step instructions for the transformation
+    \item \textbf{Example}: Before and after code showing the improvement
+    \item \textbf{Benefits and Liabilities}: Trade-offs of applying the pattern
+\end{itemize}
+
+Examples from our work:
+\begin{itemize}
+    \item \textbf{Compose Method}: Transform long methods into smaller ones at the same abstraction level
+    \item \textbf{Replace Conditional with Polymorphism}: Use inheritance/interfaces instead of type-checking conditionals
+    \item \textbf{Introduce Parameter Object}: Group related parameters into a cohesive object
+\end{itemize}
+
+The power of refactoring patterns is they provide a proven path from messy code to clean design, rather than requiring developers to envision the final design upfront.
+
+\subsection{3. How do you identify code smells? Give examples.}
+
+Code smells are indicators that something might be wrong with the code's design. They're not bugs—the code works—but they suggest opportunities for improvement. Identification methods include:
+
+\textbf{Method 1: Quantitative Metrics}
+\begin{itemize}
+    \item \textbf{Method Length}: Methods longer than 20-30 lines
+    \item \textbf{Parameter Count}: More than 3-4 parameters
+    \item \textbf{Cyclomatic Complexity}: High number of decision points
+    \item \textbf{Code Duplication}: Same code appearing multiple times
+\end{itemize}
+
+Example from JHotDraw:
+\begin{lstlisting}[language=Java]
+// Long Method smell - 42 lines, multiple responsibilities
+public void read(Transferable t, Drawing drawing, boolean replace) {
+    // Metric: 42 lines, 3 levels of nesting, 5 responsibilities
+}
+\end{lstlisting}
+
+\textbf{Method 2: Pattern Recognition}
+\begin{itemize}
+    \item \textbf{Duplicate Code}: Nearly identical code blocks
+    \item \textbf{Long Parameter List}: Many parameters passed to methods
+    \item \textbf{Feature Envy}: Method uses more features from another class
+    \item \textbf{Primitive Obsession}: Using primitives instead of small objects
+\end{itemize}
+
+Example from JHotDraw:
+\begin{lstlisting}[language=Java]
+// Duplicate Code smell
+if (replace) {
+    drawing.removeAllChildren();
+    drawing.set(CANVAS_WIDTH, figure.getBounds().width);
+    drawing.set(CANVAS_HEIGHT, figure.getBounds().height);
+}
+// This exact pattern appears in 2+ locations
+\end{lstlisting}
+
+\textbf{Method 3: Readability Test}
+
+Ask these questions:
+\begin{itemize}
+    \item Can I understand this method in 30 seconds?
+    \item Does the method name accurately describe everything it does?
+    \item Would I need to modify multiple places for a single logical change?
+    \item Are there magic numbers or strings without explanation?
+\end{itemize}
+
+Example from JHotDraw:
+\begin{lstlisting}[language=Java]
+// Primitive Obsession smell
+public static boolean isFormatSupported(String extension) {
+    String ext = extension.toLowerCase();
+    for (ImageFormatProvider provider : providers) {
+        for (String supported : provider.getFileExtensions()) {
+            if (supported.equalsIgnoreCase(ext)) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+// String manipulation logic scattered, should be encapsulated
+\end{lstlisting}
+
+\textbf{Method 4: Tool-Based Detection}
+
+Modern IDEs and static analysis tools can automatically detect:
+\begin{itemize}
+    \item PMD: Detects common problems like long methods, duplicate code
+    \item SonarQube: Comprehensive code quality analysis
+    \item Checkstyle: Enforces coding standards
+    \item IDE inspections: IntelliJ, Eclipse provide built-in smell detection
+\end{itemize}
