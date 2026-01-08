@@ -1,0 +1,1410 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2026.1.8)  8 JAN 2026 14:50
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2022-11-01> patch level 1
+L3 programming layer <2023-02-22>
+(/usr/share/texlive/texmf-dist/tex/latex/base/report.cls
+Document Class: report 2022/07/02 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2022/07/02 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count185
+\c@chapter=\count186
+\c@section=\count187
+\c@subsection=\count188
+\c@subsubsection=\count189
+\c@paragraph=\count190
+\c@subparagraph=\count191
+\c@figure=\count192
+\c@table=\count193
+\abovecaptionskip=\skip48
+\belowcaptionskip=\skip49
+\bibindent=\dimen140
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks16
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen141
+\Gin@req@width=\dimen142
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2022/04/08 v2.17n AMS math features
+\@mathmargin=\skip50
+
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks17
+\ex@=\dimen143
+))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen144
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count194
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count195
+\leftroot@=\count196
+LaTeX Info: Redefining \overline on input line 399.
+LaTeX Info: Redefining \colon on input line 410.
+\classnum@=\count197
+\DOTSCASE@=\count198
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+LaTeX Info: Redefining \cdots on input line 620.
+\Mathstrutbox@=\box51
+\strutbox@=\box52
+LaTeX Info: Redefining \big on input line 722.
+LaTeX Info: Redefining \Big on input line 723.
+LaTeX Info: Redefining \bigg on input line 724.
+LaTeX Info: Redefining \Bigg on input line 725.
+\big@size=\dimen145
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count199
+LaTeX Info: Redefining \bmod on input line 905.
+LaTeX Info: Redefining \pmod on input line 910.
+LaTeX Info: Redefining \smash on input line 940.
+LaTeX Info: Redefining \relbar on input line 970.
+LaTeX Info: Redefining \Relbar on input line 971.
+\c@MaxMatrixCols=\count266
+\dotsspace@=\muskip16
+\c@parentequation=\count267
+\dspbrk@lvl=\count268
+\tag@help=\toks18
+\row@=\count269
+\column@=\count270
+\maxfields@=\count271
+\andhelp@=\toks19
+\eqnshift@=\dimen146
+\alignsep@=\dimen147
+\tagshift@=\dimen148
+\tagwidth@=\dimen149
+\totwidth@=\dimen150
+\lineht@=\dimen151
+\@envbody=\toks20
+\multlinegap=\skip51
+\multlinetaggap=\skip52
+\mathdisplay@stack=\toks21
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2023-02-07 v7.00v Hypertext links for LaTeX
+
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2020-05-10 v1.25 LaTeX kernel commands for general use (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty
+Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2022-05-17 v2.50 Cross-referencing by name of section
+
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count272
+)
+\@linkdim=\dimen152
+\Hy@linkcounter=\count273
+\Hy@pagecounter=\count274
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2023-02-07 v7.00v Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/etexcmds/etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+)
+\Hy@SavedSpaceFactor=\count275
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2023-02-07 v7.00v Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4177.
+Package hyperref Info: Link nesting OFF on input line 4182.
+Package hyperref Info: Hyper index ON on input line 4185.
+Package hyperref Info: Plain pages OFF on input line 4192.
+Package hyperref Info: Backreferencing OFF on input line 4197.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4425.
+\c@Hy@tempcnt=\count276
+
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4763.
+\XeTeXLinkMargin=\dimen153
+
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count277
+\Field@Width=\dimen154
+\Fld@charsize=\dimen155
+Package hyperref Info: Hyper figures OFF on input line 6042.
+Package hyperref Info: Link nesting OFF on input line 6047.
+Package hyperref Info: Hyper index ON on input line 6050.
+Package hyperref Info: backreferencing OFF on input line 6057.
+Package hyperref Info: Link coloring OFF on input line 6062.
+Package hyperref Info: Link coloring with OCG OFF on input line 6067.
+Package hyperref Info: PDF/A mode OFF on input line 6072.
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count278
+\c@Item=\count279
+\c@Hfootnote=\count280
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2023-02-07 v7.00v Hyperref driver for pdfTeX
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
+kage
+with kernel methods
+)
+\Fld@listcount=\count281
+\c@bookmark@seq@number=\count282
+
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+85.
+)
+\Hy@SectionHShift=\skip53
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 14.
+
+
+Package hyperref Warning: Option `bookmarks' has already been used,
+(hyperref)                setting the option has no effect on input line 14.
+
+Package hyperref Info: Option `bookmarksnumbered' set `true' on input line 14.
+(/usr/share/texlive/texmf-dist/tex/latex/bookmark/bookmark.sty
+Package: bookmark 2020-11-06 v1.29 PDF bookmarks (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
+File: bkm-pdftex.def 2020-11-06 v1.29 bookmark driver for pdfTeX (HO)
+\BKM@id=\count283
+))
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+Package: array 2022/09/04 v2.5g Tabular extension package (FMi)
+\col@sep=\dimen156
+\ar@mcellbox=\box53
+\extrarowheight=\dimen157
+\NC@list=\toks22
+\extratabsurround=\skip54
+\backup@length=\skip55
+\ar@cellbox=\box54
+)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen158
+\lightrulewidth=\dimen159
+\cmidrulewidth=\dimen160
+\belowrulesep=\dimen161
+\belowbottomsep=\dimen162
+\aboverulesep=\dimen163
+\abovetopsep=\dimen164
+\cmidrulesep=\dimen165
+\cmidrulekern=\dimen166
+\defaultaddspace=\dimen167
+\@cmidla=\count284
+\@cmidlb=\count285
+\@aboverulesep=\dimen168
+\@belowrulesep=\dimen169
+\@thisruleclass=\count286
+\@lastruleclass=\count287
+\@thisrulewidth=\dimen170
+)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count288
+\lst@gtempboxa=\box55
+\lst@token=\toks23
+\lst@length=\count289
+\lst@currlwidth=\dimen171
+\lst@column=\count290
+\lst@pos=\count291
+\lst@lostspace=\dimen172
+\lst@width=\dimen173
+\lst@newlines=\count292
+\lst@lineno=\count293
+\lst@maxwidth=\dimen174
+
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2023/02/27 1.9 (Carsten Heinz)
+\c@lstnumber=\count294
+\lst@skipnumbers=\count295
+\lst@framebox=\box56
+)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2023/02/27 1.9 listings configuration
+))
+Package: listings 2023/02/27 1.9 (Carsten Heinz)
+
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2022/06/12 v2.14 LaTeX color extensions (UK)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 227.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1353.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1357.
+Package xcolor Info: Model `RGB' extended on input line 1369.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1371.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1372.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1373.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1374.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1375.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1376.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2023/02/27 1.9 listings language file
+)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2023-01-16 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count296
+\l__pdf_internal_box=\box57
+)
+(./main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 43.
+LaTeX Font Info:    ... okay on input line 43.
+ (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count297
+\scratchdimen=\dimen175
+\scratchbox=\box58
+\nofMPsegments=\count298
+\nofMParguments=\count299
+\everyMPshowfont=\toks24
+\MPscratchCnt=\count300
+\MPscratchDim=\dimen176
+\MPnumerator=\count301
+\makeMPintoPDFobject=\count302
+\everyMPtoPDFconversion=\toks25
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+Package hyperref Info: Link coloring ON on input line 43.
+\c@lstlisting=\count303
+
+[1
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] (./main.toc
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.35 ...2.1}Created Classes}{26}{subsection.5.2.1}
+                                                  % [1
+
+] [2] [3])
+\tf@toc=\write3
+\openout3 = `main.toc'.
+
+ [4]
+(./sections/ChangeRequest.tex
+Chapter 1.
+) (./sections/ConceptLocation.tex [5
+
+
+]
+Chapter 2.
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--10
+[]|\OT1/cmtt/m/n/10 Image-Format-
+ []
+
+
+Underfull \hbox (badness 5036) in paragraph at lines 10--11
+[]|\OT1/cmr/m/n/10 Registry that man-ages im-age for-mat
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--12
+[]|\OT1/cmtt/m/n/10 Image-Format-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 14--15
+[]|\OT1/cmr/m/n/10 Concrete provider for PNG for-mat.
+ []
+
+
+Underfull \hbox (badness 1661) in paragraph at lines 14--15
+\OT1/cmr/m/n/10 Re-turns ``png'' ex-ten-sion, ``im-age/png''
+ []
+
+
+Underfull \hbox (badness 2538) in paragraph at lines 14--15
+\OT1/cmr/m/n/10 MIME type, and cre-ates Image-Input-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 16--16
+[]|\OT1/cmtt/m/n/10 Jpeg-Format-
+ []
+
+
+Underfull \hbox (badness 1028) in paragraph at lines 20--21
+[]|\OT1/cmr/m/n/10 Interface for fig-ures that hold ed-itable
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 20--21
+\OT1/cmr/m/n/10 Image(File), load-Image(Input-Stream),
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 26--26
+[]|\OT1/cmtt/m/n/10 Open-Application-
+ []
+
+
+Overfull \hbox (103.33852pt too wide) in paragraph at lines 6--29
+ [][] 
+ []
+
+
+Overfull \hbox (37.99762pt too wide) in paragraph at lines 45--46
+[]\OT1/cmr/m/n/10 Found: \OT1/cmtt/m/n/10 ImageFormatProvider\OT1/cmr/m/n/10 , 
+\OT1/cmtt/m/n/10 ImageFormatRegistry\OT1/cmr/m/n/10 , \OT1/cmtt/m/n/10 PngForma
+tProvider\OT1/cmr/m/n/10 ,
+ []
+
+[6
+
+{/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}]
+Overfull \hbox (11.33122pt too wide) in paragraph at lines 50--51
+[]\OT1/cmr/m/n/10 Located in: \OT1/cmtt/m/n/10 jhotdraw-core/src/main/java/org/
+jhotdraw/draw/io/ 
+ []
+
+
+Overfull \hbox (4.05347pt too wide) in paragraph at lines 65--66
+[]\OT1/cmtt/m/n/10 isFormatSupported("png") \OT1/cmr/m/n/10 and \OT1/cmtt/m/n/1
+0 isFormatSupported("jpg") \OT1/cmr/m/n/10 re-turn
+ []
+
+<images/image.png, id=311, 859.21pt x 830.10126pt>
+File: images/image.png Graphic file (type png)
+<use images/image.png>
+Package pdftex.def Info: images/image.png  used on input line 70.
+(pdftex.def)             Requested size: 345.0pt x 333.31392pt.
+[7]
+Overfull \hbox (48.97076pt too wide) in paragraph at lines 115--116
+\OT1/cmr/m/n/10 used de-pen-dency search to un-der-stand how \OT1/cmtt/m/n/10 I
+mageFormatRegistry\OT1/cmr/m/n/10 , \OT1/cmtt/m/n/10 ImageFormatProvider\OT1/cm
+r/m/n/10 ,
+ []
+
+[8 <./images/image.png>]
+Overfull \hbox (16.53961pt too wide) in paragraph at lines 118--118
+[]\OT1/cmr/bx/n/14.4 Differences Be-tween Dy-namic and Static Anal-
+ []
+
+[9]) (./sections/impact.tex [10] [11]
+Chapter 3.
+[12
+
+]
+Overfull \hbox (56.33101pt too wide) in paragraph at lines 27--28
+[]\OT1/cmtt/m/n/10 PngFormatProvider \OT1/cmr/m/n/10 and \OT1/cmtt/m/n/10 JpegF
+ormatProvider \OT1/cmr/m/n/10 im-ple-ment \OT1/cmtt/m/n/10 ImageFormatProvider 
+
+ []
+
+
+Overfull \hbox (17.05357pt too wide) in paragraph at lines 33--34
+\OT1/cmr/m/n/10 (\OT1/cmtt/m/n/10 ImageFormatProvider\OT1/cmr/m/n/10 , \OT1/cmt
+t/m/n/10 InputFormat\OT1/cmr/m/n/10 , \OT1/cmtt/m/n/10 ImageHolderFigure\OT1/cm
+r/m/n/10 ) to en-sure proper
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 47--47
+[]|\OT1/cmr/bx/n/10 # of
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 49--49
+[]|\OT1/cmr/m/n/10 Semantic search,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 49--50
+\OT1/cmr/m/n/10 crete providers for PNG/JPEG
+ []
+
+
+Underfull \hbox (badness 7116) in paragraph at lines 49--50
+\OT1/cmr/m/n/10 (\OT1/cmr/m/it/10 Changed\OT1/cmr/m/n/10 ), and \OT1/cmtt/m/n/1
+0 Image-Input-Format
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 51--51
+[]|\OT1/cmtt/m/n/10 org.jhotdraw.-
+ []
+
+
+Underfull \hbox (badness 1888) in paragraph at lines 51--52
+\OT1/cmr/m/n/10 im-ages. \OT1/cmtt/m/n/10 Image-Holder-Figure \OT1/cmr/m/n/10 i
+n-ter-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+[]|\OT1/cmtt/m/n/10 org.jhotdraw.-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 53--53
+[]|\OT1/cmr/m/n/10 Semantic search,
+ []
+
+
+Underfull \hbox (badness 1406) in paragraph at lines 53--54
+\OT1/cmr/m/n/10 age. \OT1/cmtt/m/n/10 Open-File-Action \OT1/cmr/m/n/10 (\OT1/cm
+r/m/it/10 Un-changed\OT1/cmr/m/n/10 )
+ []
+
+
+Overfull \hbox (109.02899pt too wide) in paragraph at lines 45--58
+ [][] 
+ []
+
+
+Overfull \hbox (11.29176pt too wide) in paragraph at lines 66--67
+[]\OT1/cmr/bx/n/10 Interface-Driven De-sign\OT1/cmr/m/n/10 : Heavy use of in-te
+r-faces (\OT1/cmtt/m/n/10 ImageFormatProvider\OT1/cmr/m/n/10 ,
+ []
+
+) (./sections/refactoring.tex [13] [14]
+Chapter 4.
+
+Overfull \hbox (48.47585pt too wide) in paragraph at lines 9--10
+\OT1/cmr/bx/n/10 File: \OT1/cmtt/m/n/10 jhotdraw-core/src/main/java/org/jhotdra
+w/draw/io/ImageInputFormat.java 
+ []
+
+
+Overfull \hbox (10.63681pt too wide) in paragraph at lines 13--14
+[]\OT1/cmr/m/n/10 Method: \OT1/cmtt/m/n/10 read(File file, Drawing drawing, boo
+lean replace) \OT1/cmr/m/n/10 at lines
+ []
+
+
+Overfull \hbox (4.0532pt too wide) in paragraph at lines 14--15
+[]\OT1/cmr/m/n/10 Method: \OT1/cmtt/m/n/10 read(InputStream in, Drawing drawing
+, boolean replace)
+ []
+
+
+Overfull \hbox (4.0532pt too wide) in paragraph at lines 15--16
+[]\OT1/cmr/m/n/10 Method: \OT1/cmtt/m/n/10 read(Transferable t, Drawing drawing
+, boolean replace)
+ []
+
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
+nput line 20.
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <9> not available
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 22.
+[15
+
+]
+Overfull \hbox (48.47585pt too wide) in paragraph at lines 56--57
+\OT1/cmr/bx/n/10 File: \OT1/cmtt/m/n/10 jhotdraw-core/src/main/java/org/jhotdra
+w/draw/io/ImageInputFormat.java 
+ []
+
+[16] [17]
+Overfull \hbox (64.22571pt too wide) in paragraph at lines 128--129
+\OT1/cmr/bx/n/10 File: \OT1/cmtt/m/n/10 jhotdraw-core/src/main/java/org/jhotdra
+w/draw/io/ImageFormatRegistry.java 
+ []
+
+[18] [19]
+Overfull \hbox (5.31316pt too wide) in paragraph at lines 201--202
+[]\OT1/cmr/bx/n/10 Extensibility\OT1/cmr/m/n/10 : The \OT1/cmtt/m/n/10 FormatEx
+tension \OT1/cmr/m/n/10 class pro-vides a place to add format-
+ []
+
+[20]
+Underfull \hbox (badness 8170) in paragraph at lines 273--273
+[]|\OT1/cmr/bx/n/10 Introduce Pa-ram-e-ter
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 275--275
+[]|\OT1/cmr/bx/n/10 Replace Con-di-tional
+ []
+
+
+Underfull \hbox (badness 7012) in paragraph at lines 277--277
+[]|\OT1/cmr/bx/n/10 Move Em-bel-lish-ment
+ []
+
+
+Overfull \hbox (78.53856pt too wide) in paragraph at lines 265--280
+ [][] 
+ []
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[21] [22] [23]) (./sections/refactoringimp.tex [24]
+Chapter 5.
+
+Underfull \hbox (badness 4048) in paragraph at lines 32--33
+[]|\OT1/cmr/m/n/10 No mod-i-fi-ca-tions; ex-ist-ing
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--35
+[]|\OT1/cmr/m/n/10 No mod-i-fi-ca-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--35
+\OT1/cmr/m/n/10 tions; uses ex-ist-ing
+ []
+
+
+Overfull \hbox (3.21146pt too wide) in paragraph at lines 34--35
+\OT1/cmtt/m/n/10 Drawing.getInputFormats()| 
+ []
+
+
+Overfull \hbox (62.4858pt too wide) in paragraph at lines 14--37
+ [][] 
+ []
+
+
+Overfull \hbox (36.81963pt too wide) in paragraph at lines 41--42
+[]\OT1/cmr/bx/n/10 Even bet-ter than es-ti-mated\OT1/cmr/m/n/10 : The im-pact a
+nal-y-sis pre-dicted \OT1/cmtt/m/n/10 ImageInputFormat
+ []
+
+
+Overfull \hbox (47.86288pt too wide) in paragraph at lines 42--43
+[]\OT1/cmr/bx/n/10 Focused scope\OT1/cmr/m/n/10 : Changes were en-tirely con-ta
+ined within the \OT1/cmtt/m/n/10 org.jhotdraw.draw.io
+ []
+
+
+Overfull \hbox (34.65585pt too wide) in paragraph at lines 43--44
+\OT1/cmr/m/it/10 Un-changed \OT1/cmr/m/n/10 or \OT1/cmr/m/it/10 Prop-a-gat-ing 
+\OT1/cmr/m/n/10 re-quired no mod-i-fi-ca-tions, and even \OT1/cmtt/m/n/10 Image
+InputFormat
+ []
+
+[25
+
+] [26]
+Overfull \hbox (46.77582pt too wide) in paragraph at lines 71--72
+[]\OT1/cmtt/m/n/10 createInputFormats(ImageHolderFigure)\OT1/cmr/m/n/10 : Fac-t
+ory method cre-at-ing \OT1/cmtt/m/n/10 InputFormat
+ []
+
+
+Overfull \hbox (9.80434pt too wide) in paragraph at lines 72--73
+[]\OT1/cmtt/m/n/10 createOutputFormats()\OT1/cmr/m/n/10 : Fac-tory method cre-a
+t-ing \OT1/cmtt/m/n/10 OutputFormat \OT1/cmr/m/n/10 in-stances
+ []
+
+
+Overfull \hbox (5.30435pt too wide) in paragraph at lines 87--88
+[]\OT1/cmtt/m/n/10 getMimeTypes()\OT1/cmr/m/n/10 : Re-turns MIME types for the 
+for-mat (e.g., [``im-age/png'']) 
+ []
+
+[27]
+Overfull \hbox (10.83392pt too wide) in paragraph at lines 103--104
+[]\OT1/cmr/bx/n/10 Purpose: \OT1/cmr/m/n/10 Con-crete im-ple-men-ta-tion pro-vi
+d-ing PNG (Portable Net-work Graph-
+ []
+
+
+Overfull \hbox (5.72467pt too wide) in paragraph at lines 111--112
+[]\OT1/cmr/m/n/10 Output for-mat uses \OT1/cmtt/m/n/10 BufferedImage.TYPE[]INT[
+]ARGB \OT1/cmr/m/n/10 to pre-serve al-pha chan-
+ []
+
+
+Overfull \hbox (32.70988pt too wide) in paragraph at lines 139--140
+[]\OT1/cmr/bx/n/10 Impact Anal-y-sis Up-date: \OT1/cmr/m/n/10 The im-pact anal-
+y-sis pre-dicted that \OT1/cmtt/m/n/10 ImageInputFormat
+ []
+
+[28]
+Overfull \hbox (6.86055pt too wide) in paragraph at lines 142--143
+\OT1/cmr/m/n/10 generic con-struc-tor us-ing all for-mats sup-ported by \OT1/cm
+tt/m/n/10 javax.imageio.ImageIO 
+ []
+
+
+Overfull \hbox (21.88914pt too wide) in paragraph at lines 143--144
+[]\OT1/cmr/bx/n/10 Existing con-struc-tor 2\OT1/cmr/m/n/10 : \OT1/cmtt/m/n/10 I
+mageInputFormat(ImageHolderFigure, String,
+ []
+
+
+Overfull \hbox (21.88914pt too wide) in paragraph at lines 144--145
+[]\OT1/cmr/bx/n/10 Existing con-struc-tor 3\OT1/cmr/m/n/10 : \OT1/cmtt/m/n/10 I
+mageInputFormat(ImageHolderFigure, String,
+ []
+
+
+Overfull \hbox (22.1501pt too wide) in paragraph at lines 151--152
+[]\OT1/cmr/m/n/10 PNG: \OT1/cmtt/m/n/10 new ImageInputFormat(prototype, "PNG", 
+description, ["png"],
+ []
+
+
+Overfull \hbox (26.59456pt too wide) in paragraph at lines 152--153
+[]\OT1/cmr/m/n/10 JPEG: \OT1/cmtt/m/n/10 new ImageInputFormat(prototype, "JPEG"
+, description, ["jpg",
+ []
+
+
+Overfull \hbox (9.24385pt too wide) in paragraph at lines 163--164
+[]\OT1/cmr/bx/n/10 Usage: \OT1/cmr/m/n/10 For-mat providers in-stan-ti-ate \OT1
+/cmtt/m/n/10 ImageOutputFormat \OT1/cmr/m/n/10 with format-specific
+ []
+
+
+Overfull \hbox (108.45932pt too wide) in paragraph at lines 165--166
+[]\OT1/cmr/m/n/10 PNG: \OT1/cmtt/m/n/10 new ImageOutputFormat("PNG", descriptio
+n, "png", BufferedImage.TYPE[]INT[]ARGB) 
+ []
+
+
+Overfull \hbox (107.65382pt too wide) in paragraph at lines 166--167
+[]\OT1/cmr/m/n/10 JPEG: \OT1/cmtt/m/n/10 new ImageOutputFormat("JPG", descripti
+on, "jpg", BufferedImage.TYPE[]INT[]RGB) 
+ []
+
+
+Overfull \hbox (58.75473pt too wide) in paragraph at lines 174--175
+[]\OT1/cmr/bx/n/10 SVGDrawingPanel\OT1/cmr/m/n/10 : Mod-i-fied to use \OT1/cmtt
+/m/n/10 ImageFormatRegistry.createInputFormats()
+ []
+
+[29]
+Overfull \hbox (0.24724pt too wide) in paragraph at lines 183--183
+ []\OT1/cmtt/m/n/10 inputFormats.add(new ImageInputFormat(new SVGImageFigure())
+);[] 
+ []
+
+
+Overfull \hbox (12.40112pt too wide) in paragraph at lines 185--186
+[]\OT1/cmr/bx/n/10 Drawing\OT1/cmr/m/n/10 : Uses the stan-dard \OT1/cmtt/m/n/10
+ setInputFormats() \OT1/cmr/m/n/10 and \OT1/cmtt/m/n/10 setOutputFormats()
+ []
+
+
+Overfull \hbox (10.19373pt too wide) in paragraph at lines 186--187
+\OT1/cmr/m/n/10 work with-out mod-i-fi-ca-tion, as they rely on the \OT1/cmtt/m
+/n/10 Drawing.getInputFormats()
+ []
+
+
+Overfull \hbox (14.86641pt too wide) in paragraph at lines 193--194
+\OT1/cmr/bx/n/10 Application: \OT1/cmr/m/n/10 The \OT1/cmtt/m/n/10 ImageFormatP
+rovider \OT1/cmr/m/n/10 in-ter-face com-bined with \OT1/cmtt/m/n/10 ServiceLoad
+er
+ []
+
+
+Overfull \hbox (118.24673pt too wide) in paragraph at lines 199--200
+[]\OT1/cmr/bx/n/10 Service Loader\OT1/cmr/m/n/10 : \OT1/cmtt/m/n/10 ImageFormat
+Registry \OT1/cmr/m/n/10 uses \OT1/cmtt/m/n/10 ServiceLoader.load(ImageFormatPr
+ovider.class) 
+ []
+
+
+Overfull \hbox (207.21254pt too wide) in paragraph at lines 200--201
+[]\OT1/cmr/bx/n/10 Configuration\OT1/cmr/m/n/10 : Fu-ture providers can be adde
+d via \OT1/cmtt/m/n/10 META-INF/services/org.jhotdraw.draw.io.ImageFormatProvid
+er 
+ []
+
+[30]
+Overfull \hbox (44.17935pt too wide) in paragraph at lines 218--219
+[]\OT1/cmr/bx/n/10 Concrete Strate-gies\OT1/cmr/m/n/10 : \OT1/cmtt/m/n/10 Image
+InputFormat\OT1/cmr/m/n/10 , \OT1/cmtt/m/n/10 ImageOutputFormat\OT1/cmr/m/n/10 
+, \OT1/cmtt/m/n/10 SVGInputFormat\OT1/cmr/m/n/10 ,
+ []
+
+
+Overfull \hbox (15.47098pt too wide) in paragraph at lines 235--236
+[]\OT1/cmr/m/n/10 Each \OT1/cmtt/m/n/10 ImageInputFormat \OT1/cmr/m/n/10 holds 
+a ref-er-ence to a pro-to-type \OT1/cmtt/m/n/10 ImageHolderFigure 
+ []
+
+
+Overfull \hbox (29.02591pt too wide) in paragraph at lines 236--237
+[]\OT1/cmr/m/n/10 When read-ing an im-age: \OT1/cmtt/m/n/10 figure = (ImageHold
+erFigure) prototype.clone() 
+ []
+
+
+Overfull \hbox (25.22154pt too wide) in paragraph at lines 243--244
+[]\OT1/cmr/m/n/10 Supports dif-fer-ent fig-ure im-ple-men-ta-tions (e.g., \OT1/
+cmtt/m/n/10 ImageFigure\OT1/cmr/m/n/10 , \OT1/cmtt/m/n/10 SVGImageFigure\OT1/cm
+r/m/n/10 ) 
+ []
+
+
+Overfull \hbox (25.9217pt too wide) in paragraph at lines 249--250
+\OT1/cmr/bx/n/10 Application: \OT1/cmtt/m/n/10 ImageFormatProvider \OT1/cmr/m/n
+/10 de-fines fac-tory meth-ods \OT1/cmtt/m/n/10 createInputFormat()
+ []
+
+
+Overfull \hbox (73.87277pt too wide) in paragraph at lines 253--254
+[]\OT1/cmtt/m/n/10 PngFormatProvider.createInputFormat() \OT1/cmr/m/n/10 re-tur
+ns a PNG-configured \OT1/cmtt/m/n/10 ImageInputFormat 
+ []
+
+
+Overfull \hbox (0.4428pt too wide) in paragraph at lines 255--256
+[]\OT1/cmtt/m/n/10 ImageFormatRegistry.createInputFormats() \OT1/cmr/m/n/10 or-
+ches-trates mul-ti-ple fac-
+ []
+
+[31]
+Overfull \hbox (53.27814pt too wide) in paragraph at lines 295--296
+[]\OT1/cmr/bx/n/10 Built-in for-mats\OT1/cmr/m/n/10 : Add a new provider class 
+and reg-is-ter it in \OT1/cmtt/m/n/10 ImageFormatRegistry\OT1/cmr/m/n/10 's
+ []
+
+[32]
+Overfull \hbox (32.8308pt too wide) in paragraph at lines 304--305
+\OT1/cmr/m/n/10 tion file at \OT1/cmtt/m/n/10 META-INF/services/org.jhotdraw.dr
+aw.io.ImageFormatProvider\OT1/cmr/m/n/10 : 
+ []
+
+
+Overfull \hbox (21.24706pt too wide) in paragraph at lines 313--313
+ []\OT1/cmtt/m/n/10 ImageFormatRegistry.registerProvider(new CustomFormatProvid
+er());[] 
+ []
+
+[33]
+Overfull \hbox (15.9971pt too wide) in paragraph at lines 357--357
+ []    \OT1/cmtt/m/n/10 "Providers list should never be empty after initializat
+ion";[] 
+ []
+
+[34] [35]
+Overfull \hbox (36.027pt too wide) in paragraph at lines 441--442
+[]\OT1/cmr/m/n/10 Custom ex-cep-tion types for format-specific er-rors (\OT1/cm
+tt/m/n/10 UnsupportedFormatException\OT1/cmr/m/n/10 ,
+ []
+
+
+Overfull \hbox (1.92505pt too wide) in paragraph at lines 464--465
+[]\OT1/cmr/bx/n/10 Open/Closed\OT1/cmr/m/n/10 : Adding new for-mats re-quires c
+re-at-ing new provider classes
+ []
+
+
+Overfull \hbox (28.27104pt too wide) in paragraph at lines 467--468
+[]\OT1/cmr/bx/n/10 Dependency In-ver-sion\OT1/cmr/m/n/10 : High-level reg-istry
+ de-pends on \OT1/cmtt/m/n/10 ImageFormatProvider
+ []
+
+[36]
+Overfull \hbox (28.5961pt too wide) in paragraph at lines 502--503
+\OT1/cmr/bx/n/10 Rejected Ap-proach: \OT1/cmr/m/n/10 Scan class-path for classe
+s im-ple-ment-ing \OT1/cmtt/m/n/10 ImageFormatProvider
+ []
+
+[37]
+Overfull \hbox (52.19316pt too wide) in paragraph at lines 521--522
+[]\OT1/cmr/m/n/10 Current SPI ap-proach al-ready sup-ports ex-ter-nal con-fig-u
+-ra-tion via \OT1/cmtt/m/n/10 META-INF/services 
+ []
+
+) (./sections/solid.tex [38]
+Chapter 6.
+[39
+
+] [40]
+Overfull \hbox (3.96661pt too wide) in paragraph at lines 101--102
+[]\OT1/cmr/bx/n/10 Reason to change: \OT1/cmr/m/n/10 Only if PNG-specific meta-
+data or con-fig-u-ra-tion changes. 
+ []
+
+[41] [42]
+Overfull \hbox (44.24748pt too wide) in paragraph at lines 174--175
+[]\OT1/cmr/m/n/10 Add en-try to \OT1/cmtt/m/n/10 META-INF/services/org.jhotdraw
+.draw.io.ImageFormatProvider\OT1/cmr/m/n/10 : 
+ []
+
+[43] [44] [45] [46] [47] [48]
+Overfull \hbox (8.30418pt too wide) in paragraph at lines 447--448
+[]\OT1/cmr/m/n/10 Registry never men-tions \OT1/cmtt/m/n/10 PngFormatProvider \
+OT1/cmr/m/n/10 or \OT1/cmtt/m/n/10 JpegFormatProvider \OT1/cmr/m/n/10 types 
+ []
+
+<images/img.png, id=970, 313.17pt x 651.43375pt>
+File: images/img.png Graphic file (type png)
+<use images/img.png>
+Package pdftex.def Info: images/img.png  used on input line 461.
+(pdftex.def)             Requested size: 310.4979pt x 645.89552pt.
+
+LaTeX Warning: Float too large for page by 119.83997pt on input line 464.
+
+[49] [50 <./images/img.png>] [51] [52] [53] [54] [55]
+Overfull \hbox (40.5252pt too wide) in paragraph at lines 700--701
+[]\OT1/cmr/m/n/10 Translates be-tween \OT1/cmtt/m/n/10 javax.imageio.ImageIO \O
+T1/cmr/m/n/10 (frame-work) and \OT1/cmtt/m/n/10 ImageHolderFigure
+ []
+
+[56] [57] [58] [59]
+Underfull \hbox (badness 10000) in paragraph at lines 883--883
+[]|\OT1/cmr/m/n/10 Adapter (new
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 885--885
+[]|\OT1/cmr/m/n/10 Change Im-ageIO to
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 885--885
+[]|\OT1/cmr/m/n/10 Adapter (mod-ify
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 887--887
+[]|\OT1/cmr/m/n/10 Use Case
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 889--889
+[]|\OT1/cmr/m/n/10 Change im-age stor-age
+ []
+
+
+Underfull \hbox (badness 2460) in paragraph at lines 889--889
+\OT1/cmr/m/n/10 from \OT1/cmtt/m/n/10 BufferedImage \OT1/cmr/m/n/10 to
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 889--889
+[]|\OT1/cmr/m/n/10 Entity
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 889--889
+\OT1/cmr/m/n/10 (\OT1/cmtt/m/n/10 ImageHolderFigure\OT1/cmr/m/n/10 ,
+ []
+
+
+Overfull \hbox (62.4858pt too wide) in paragraph at lines 879--892
+ [] 
+ []
+
+[60] [61]) (./sections/bdd.tex [62]
+Chapter 7.
+[63
+
+] [64]
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <12> not available
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 107.
+ [65]
+Overfull \hbox (116.53755pt too wide) in paragraph at lines 137--138
+[]\OT1/cmtt/m/n/10 the[]user[]checks[]if[]format[]is[]supported()\OT1/cmr/m/n/1
+0 : Calls \OT1/cmtt/m/n/10 ImageFormatRegistry.isFormatSupported()
+ []
+
+
+Overfull \hbox (87.97783pt too wide) in paragraph at lines 138--139
+[]\OT1/cmtt/m/n/10 the[]user[]requests[]input[]formats()\OT1/cmr/m/n/10 : Calls
+ \OT1/cmtt/m/n/10 ImageFormatRegistry.createInputFormats()
+ []
+
+
+Overfull \hbox (98.47774pt too wide) in paragraph at lines 139--140
+[]\OT1/cmtt/m/n/10 the[]user[]requests[]output[]formats()\OT1/cmr/m/n/10 : Call
+s \OT1/cmtt/m/n/10 ImageFormatRegistry.createOutputFormats()
+ []
+
+
+Overfull \hbox (1.42554pt too wide) in paragraph at lines 156--157
+[]\OT1/cmtt/m/n/10 the[]format[]should[]not[]be[]supported()\OT1/cmr/m/n/10 : A
+s-serts that \OT1/cmtt/m/n/10 formatSupported
+ []
+
+[66]
+LaTeX Font Info:    Trying to load font information for TS1+cmtt on input line 
+159.
+ (/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmtt.fd
+File: ts1cmtt.fd 2022/07/10 v2.5l Standard LaTeX font definitions
+)
+Overfull \hbox (80.83038pt too wide) in paragraph at lines 168--169
+\OT1/cmr/m/n/10 The \OT1/cmtt/m/n/10 ImageFormatBDDTest \OT1/cmr/m/n/10 class e
+x-tends \OT1/cmtt/m/n/10 ScenarioTest<GivenImageFormat, WhenOpeningImage,
+ []
+
+
+Overfull \hbox (0.77682pt too wide) in paragraph at lines 168--169
+\OT1/cmr/m/n/10 fol-lows the Given-When-Then struc-ture us-ing JGiven's flu-ent
+ API with \OT1/cmtt/m/n/10 given()\OT1/cmr/m/n/10 ,
+ []
+
+[67]) (./sections/unit-test.tex [68]
+Chapter 8.
+[69
+
+]
+Overfull \hbox (43.74739pt too wide) in paragraph at lines 77--78
+[]\OT1/cmtt/m/n/10 testCreateInputFormatWithMockedPrototype()\OT1/cmr/m/n/10 : 
+Uses mock \OT1/cmtt/m/n/10 ImageHolderFigure
+ []
+
+[70]
+Overfull \hbox (4.41507pt too wide) in paragraph at lines 98--99
+[]\OT1/cmtt/m/n/10 testCreateInputFormat()\OT1/cmr/m/n/10 : Tests fac-tory cre-
+ates valid \OT1/cmtt/m/n/10 ImageInputFormat
+ []
+
+
+Overfull \hbox (14.91498pt too wide) in paragraph at lines 99--100
+[]\OT1/cmtt/m/n/10 testCreateOutputFormat()\OT1/cmr/m/n/10 : Tests fac-tory cre
+-ates valid \OT1/cmtt/m/n/10 ImageOutputFormat
+ []
+
+
+Overfull \hbox (3.55421pt too wide) in paragraph at lines 105--106
+[]\OT1/cmtt/m/n/10 testFileExtensionArrayIsNotEmpty()\OT1/cmr/m/n/10 : Ver-i-fi
+es ex-ten-sions ar-ray is never
+ []
+
+[71]
+Overfull \hbox (9.58162pt too wide) in paragraph at lines 135--136
+[]\OT1/cmtt/m/n/10 testGetFileExtensionsIncludesBothVariants()\OT1/cmr/m/n/10 :
+ Ex-plic-itly ver-i-fies both
+ []
+
+[72] [73]
+Overfull \hbox (6.74693pt too wide) in paragraph at lines 213--213
+[]    \OT1/cmtt/m/n/10 assert !ext.isEmpty() : Individual extension must not be
+ empty;[] 
+ []
+
+[74]
+Overfull \hbox (31.74696pt too wide) in paragraph at lines 261--261
+ []    \OT1/cmtt/m/n/10 assert providers != null : Providers list should never 
+be null;[] 
+ []
+
+
+Overfull \hbox (52.74678pt too wide) in paragraph at lines 261--261
+ []    \OT1/cmtt/m/n/10 assert !providers.isEmpty() : Providers list should nev
+er be empty;[] 
+ []
+
+
+Overfull \hbox (31.74696pt too wide) in paragraph at lines 269--269
+ []    \OT1/cmtt/m/n/10 assert extensions != null : File extensions must never 
+be null;[] 
+ []
+
+
+Overfull \hbox (31.74696pt too wide) in paragraph at lines 269--269
+ []        \OT1/cmtt/m/n/10 assert ext != null : Individual extension must not 
+be null;[] 
+ []
+
+
+Overfull \hbox (31.74696pt too wide) in paragraph at lines 275--275
+ []    \OT1/cmtt/m/n/10 assert mime.contains(/) : Mime type must contain '/' se
+parator;[] 
+ []
+
+
+Overfull \hbox (57.99673pt too wide) in paragraph at lines 275--275
+ []    \OT1/cmtt/m/n/10 assert mime.startsWith(image/) : Mime type must start w
+ith 'image/';[] 
+ []
+
+
+Overfull \hbox (20.5276pt too wide) in paragraph at lines 278--279
+[]\OT1/cmr/m/n/10 If any of these as-ser-tions fail, the test im-me-di-ately st
+ops with an \OT1/cmtt/m/n/10 AssertionError\OT1/cmr/m/n/10 ,
+ []
+
+[75]
+Underfull \hbox (badness 10000) in paragraph at lines 314--315
+[]|\OT1/cmtt/m/n/10 testPngFormatSupported()\OT1/cmr/m/n/10 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 316--317
+[]|\OT1/cmtt/m/n/10 testPngProviderProperties()\OT1/cmr/m/n/10 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 316--317
+\OT1/cmtt/m/n/10 testJpegProviderProperties()\OT1/cmr/m/n/10 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 318--319
+[]|\OT1/cmtt/m/n/10 testCreateInputFormat*()\OT1/cmr/m/n/10 , \OT1/cmtt/m/n/10 
+testGetFileFilter()\OT1/cmr/m/n/10 ,
+ []
+
+
+Overfull \hbox (106.9913pt too wide) in paragraph at lines 310--321
+ [][] 
+ []
+
+[76]) (./sections/ci.tex [77]
+Chapter 9.
+
+LaTeX Warning: Reference `ch:unit-test' on page 78 undefined on input line 16.
+
+
+Overfull \hbox (47.13658pt too wide) in paragraph at lines 16--17
+\OT1/cmr/m/n/10 clud-ing tests for \OT1/cmtt/m/n/10 PngFormatProvider\OT1/cmr/m
+/n/10 , \OT1/cmtt/m/n/10 JpegFormatProvider\OT1/cmr/m/n/10 , \OT1/cmtt/m/n/10 I
+mageFormatRegistry\OT1/cmr/m/n/10 ,
+ []
+
+
+LaTeX Warning: Reference `ch:bdd' on page 78 undefined on input line 18.
+
+[78
+
+] (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2023/02/27 1.9 listings language file
+)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang2.sty
+File: lstlang2.sty 2023/02/27 1.9 listings language file
+)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang3.sty
+File: lstlang3.sty 2023/02/27 1.9 listings language file
+)
+
+! Package Listings Error: Couldn't load requested language.
+
+See the Listings package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.31 ...=yaml, caption=GitHub Actions CI Workflow]
+                                                  
+? 
+
+! Package Listings Error: language yaml undefined.
+
+See the Listings package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.31 ...=yaml, caption=GitHub Actions CI Workflow]
+                                                  
+? 
+[79]
+Overfull \hbox (71.11154pt too wide) in paragraph at lines 95--96
+[]\OT1/cmr/bx/n/10 Feature Branches\OT1/cmr/m/n/10 : In-di-vid-ual branches for
+ spe-cific fea-tures (e.g., \OT1/cmtt/m/n/10 feature/png-support\OT1/cmr/m/n/10
+ ,
+ []
+
+[80]
+Overfull \hbox (61.8585pt too wide) in paragraph at lines 109--110
+[]\OT1/cmr/m/n/10 Example: \OT1/cmtt/m/n/10 [Refactor] Extract ImageFormatRegis
+try from ImageInputFormat 
+ []
+
+
+Overfull \hbox (33.0815pt too wide) in paragraph at lines 126--127
+[]\OT1/cmr/m/n/10 Create fea-ture branch: \OT1/cmtt/m/n/10 git checkout -b feat
+ure/image-format-support
+ []
+
+
+Overfull \hbox (5.33192pt too wide) in paragraph at lines 138--139
+[]\OT1/cmr/m/n/10 Create pull re-quest from \OT1/cmtt/m/n/10 feature/image-form
+at-support \OT1/cmr/m/n/10 to \OT1/cmtt/m/n/10 develop 
+ []
+
+[81]
+Overfull \hbox (52.80379pt too wide) in paragraph at lines 154--155
+[]\OT1/cmr/m/n/10 Create hot-fix branch from \OT1/cmtt/m/n/10 main\OT1/cmr/m/n/
+10 : \OT1/cmtt/m/n/10 git checkout -b hotfix/image-loading-bug
+ []
+
+
+Overfull \hbox (24.10909pt too wide) in paragraph at lines 157--158
+[]\OT1/cmr/m/n/10 Tag new ver-sion: \OT1/cmtt/m/n/10 git tag -a v1.0.1 -m "Hotf
+ix for image loading" 
+ []
+
+[82]) (./sections/conclusion.tex [83]
+Chapter 10.
+[84
+
+]
+Overfull \hbox (3.80722pt too wide) in paragraph at lines 50--51
+[]\OT1/cmr/bx/n/10 Constructor Sig-na-tures\OT1/cmr/m/n/10 : The refac-tor-ing 
+of \OT1/cmtt/m/n/10 ImageInputFormat \OT1/cmr/m/n/10 changed
+ []
+
+
+Overfull \hbox (1.23344pt too wide) in paragraph at lines 67--68
+[]\OT1/cmr/bx/n/10 Registry Tests\OT1/cmr/m/n/10 : Ver-i-fied for-mat dis-cov-e
+ry, reg-is-tra-tion, and fac-tory meth-
+ []
+
+[85]
+
+LaTeX Warning: Reference `ch:impact' on page 86 undefined on input line 111.
+
+
+LaTeX Warning: Reference `ch:refactoring' on page 86 undefined on input line 11
+5.
+
+
+LaTeX Warning: Reference `ch:refactoringimp' on page 86 undefined on input line
+ 115.
+
+[86]
+
+LaTeX Warning: Reference `ch:solid' on page 87 undefined on input line 125.
+
+[87] [88]
+! Undefined control sequence.
+<recently read> \checkmark 
+                           
+l.201     \item[$\checkmark$]
+                              PNG format support (read and write)
+? 
+! Undefined control sequence.
+<recently read> \checkmark 
+                           
+l.202     \item[$\checkmark$]
+                              JPEG format support (read and write)
+? 
+! Undefined control sequence.
+<recently read> \checkmark 
+                           
+l.203     \item[$\checkmark$]
+                              Extensible architecture for future formats
+? 
+! Undefined control sequence.
+<recently read> \checkmark 
+                           
+l.204     \item[$\checkmark$]
+                              Integration with existing file operations
+? 
+! Undefined control sequence.
+<recently read> \checkmark 
+                           
+l.205     \item[$\checkmark$]
+                              Comprehensive test coverage
+? 
+[89]
+Overfull \hbox (6.53122pt too wide) in paragraph at lines 239--240
+[]\OT1/cmr/bx/n/10 Design Pat-terns as Com-mu-ni-ca-tion\OT1/cmr/m/n/10 : Us-in
+g well-known pat-terns (Strat-
+ []
+
+Runaway argument?
+{enumerate> 
+! Paragraph ended before \end  was complete.
+<to be read again> 
+                   \par 
+l.257 
+      
+? 
+[90]) (./main.bbl [91])
+
+! LaTeX Error: \begin{enumerate} on input line 246 ended by \end{document}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.64 \end{document}
+                   
+? 
+[92
+
+] (./main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ )
+(\end occurred inside a group at level 1)
+
+### semi simple group (level 1) entered at line 246 (\begingroup)
+### bottom level 
+Here is how much of TeX's memory you used:
+ 13140 strings out of 477985
+ 197892 string characters out of 5839381
+ 2125388 words of memory out of 6000000
+ 31935 multiletter control sequences out of 15000+600000
+ 520831 words of font info for 63 fonts, out of 8000000 for 9000
+ 14 hyphenation exceptions out of 8191
+ 75i,11n,76p,1098b,2092s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{subsection.6.3.4} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.3.3} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.3.2} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{subsection.6.3.1} has been referenced but does not 
+exist, replaced by a fixed one
+
+
+pdfTeX warning (dest): name{section.6.3} has been referenced but does not exist
+, replaced by a fixed one
+
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/
+share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/
+texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmitt10.pfb></usr/share/texli
+ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+tt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pf
+b></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr
+/share/texlive/texmf-dist/fonts/type1/public/cm-super/sftt1000.pfb>
+Output written on main.pdf (93 pages, 529657 bytes).
+PDF statistics:
+ 2403 PDF objects out of 2487 (max. 8388607)
+ 2253 compressed objects within 23 object streams
+ 1222 named destinations out of 1440 (max. 500000)
+ 1059 words of extra memory for PDF output out of 10000 (max. 10000000)
+

@@ -1,0 +1,336 @@
+\chapter{Unit Testing Documentation}
+
+\section{Feature Verification for Image Format Support}
+
+This document provides comprehensive documentation for the unit tests created to verify the feature: \textit{As a user, I want to be able to open various formats (PNG, JPEG) so I can work on top of my previous work}.
+
+\subsection{Testing Framework and Dependencies}
+
+\subsubsection{Maven Dependency - JUnit 4}
+
+The project uses JUnit 4 as the primary testing framework. The dependency is already configured in \texttt{jhotdraw-core/pom.xml}:
+
+\begin{verbatim}
+<dependency>
+    <groupId>junit</groupId>
+    <artifactId>junit</artifactId>
+    <version>4.13.2</version>
+    <scope>test</scope>
+</dependency>
+\end{verbatim}
+
+\textbf{Rationale for JUnit 4}: The project uses JUnit 4 (not JUnit 5) because it integrates seamlessly with Swing-based applications and provides excellent support for legacy Java testing patterns common in GUI applications.
+
+\subsubsection{Additional Testing Libraries}
+
+\begin{itemize}
+    \item \textbf{Mockito 3.12.4}: For creating mock objects and avoiding external dependencies during unit testing
+    \item \textbf{AssertJ 3.21.0}: For fluent, readable assertions
+    \item \textbf{JGiven 1.2.5}: For BDD-style acceptance testing (used in integration tests)
+\end{itemize}
+
+\subsection{Test Suite Overview}
+
+\begin{table}[ht]
+    \centering
+    \caption{Test Suite Summary}
+    \begin{tabular}{|l|c|c|c|}
+        \hline
+        \textbf{Test Class} & \textbf{Tests} & \textbf{Best Case} & \textbf{Boundary Cases} \\
+        \hline
+        ImageFormatRegistryTest & 20 & 4 & 4 \\
+        PngFormatProviderTest & 17 & 6 & 5 \\
+        JpegFormatProviderTest & 20 & 7 & 6 \\
+        ImageInputFormatTest & 19 & 5 & 8 \\
+        \hline
+        \textbf{Total} & \textbf{76} & \textbf{22} & \textbf{23} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\textbf{All 76 tests pass successfully}, verifying the correctness of the PNG and JPEG image format support feature.
+
+\subsection{Test Classes and Domain Logic Coverage}
+
+\subsubsection{ImageFormatRegistryTest}
+
+\textbf{Purpose}: Tests the central registry that manages all image format providers.
+
+\textbf{Best Case Scenarios Tested}:
+\begin{enumerate}
+    \item \texttt{testPngFormatSupported()}: Verifies PNG format is registered and recognized
+    \item \texttt{testJpegFormatSupported()}: Verifies JPEG format (including .jpg and .jpeg extensions) is supported
+    \item \texttt{testCreateInputFormats()}: Tests factory method for creating input format instances
+    \item \texttt{testCreateOutputFormats()}: Tests factory method for creating output format instances
+\end{enumerate}
+
+\textbf{Boundary Cases Tested}:
+\begin{enumerate}
+    \item \texttt{testUnsupportedFormat()}: Verifies unsupported formats return false
+    \item \texttt{testEmptyExtension()}: Tests handling of empty file extension strings
+    \item \texttt{testCaseInsensitiveFormatCheck()}: Ensures format checking is case-insensitive (PNG, png, PnG all work)
+    \item \texttt{testProviderCount()}: Verifies minimum provider count invariant
+\end{enumerate}
+
+\textbf{Mockito Usage}:
+\begin{itemize}
+    \item \texttt{testCreateInputFormatWithMockedPrototype()}: Uses mock \texttt{ImageHolderFigure} to avoid dependency on concrete figure implementation
+    \item \texttt{testMockedProviderBehavior()}: Tests provider interface contract using mocks, verifying method calls with \texttt{verify()}
+\end{itemize}
+
+\textbf{Java Assertions for Invariants}:
+\begin{itemize}
+    \item Providers list must never be null or empty
+    \item Input/output format lists must never contain null elements
+    \item Provider properties (format name, extensions) must never be null or empty
+\end{itemize}
+
+\subsubsection{PngFormatProviderTest}
+
+\textbf{Purpose}: Tests the PNG format provider's domain logic for format metadata and factory methods.
+
+\textbf{Best Case Scenarios Tested}:
+\begin{enumerate}
+    \item \texttt{testGetFormatName()}: Verifies format name is PNG
+    \item \texttt{testGetDescription()}: Ensures human-readable description is provided
+    \item \texttt{testGetFileExtensions()}: Confirms PNG provider returns [png] extension
+    \item \texttt{testGetMimeTypes()}: Verifies correct MIME type [image/png]
+    \item \texttt{testCreateInputFormat()}: Tests factory creates valid \texttt{ImageInputFormat} instance
+    \item \texttt{testCreateOutputFormat()}: Tests factory creates valid \texttt{ImageOutputFormat} instance
+\end{enumerate}
+
+\textbf{Boundary Cases Tested}:
+\begin{enumerate}
+    \item \texttt{testCreateInputFormatWithNullPrototype()}: Tests resilience to null prototype parameter
+    \item \texttt{testFileExtensionArrayIsNotEmpty()}: Verifies extensions array is never empty
+    \item \texttt{testMimeTypeArrayIsNotEmpty()}: Ensures MIME types array has content
+    \item \texttt{testFormatNameIsNotNull()}: Validates format name is always provided
+    \item \texttt{testDescriptionIsNotNull()}: Ensures description is never null
+\end{enumerate}
+
+\textbf{Single Code-Path Testing}:
+Each test method focuses on testing \textit{one specific method} of \texttt{PngFormatProvider}. For example, \texttt{testGetFileExtensions()} only tests the \texttt{getFileExtensions()} method and does not invoke other methods that would create external dependencies.
+
+\textbf{Java Assertions for Invariants}:
+\begin{verbatim}
+assert provider.getFormatName() != null :
+    Format name must never be null;
+assert !provider.getFormatName().isEmpty() :
+    Format name must never be empty;
+assert provider.getFormatName().equals(PNG) :
+    Format name must be PNG;
+\end{verbatim}
+
+These assertions check conditions that \textit{should never happen} in a correctly functioning system. If violated, they stop execution immediately (as per assignment requirements).
+
+\subsubsection{JpegFormatProviderTest}
+
+\textbf{Purpose}: Tests the JPEG format provider, with special attention to dual extension support (.jpg and .jpeg).
+
+\textbf{Best Case Scenarios Tested}:
+\begin{enumerate}
+    \item \texttt{testGetFormatName()}: Verifies format name is JPEG
+    \item \texttt{testGetDescription()}: Ensures description contains JPEG
+    \item \texttt{testGetFileExtensions()}: Confirms both jpg and jpeg extensions are returned
+    \item \texttt{testGetFileExtensionsIncludesBothVariants()}: Explicitly verifies both extension variants
+    \item \texttt{testGetMimeTypes()}: Verifies both image/jpeg and image/jpg MIME types
+    \item \texttt{testCreateInputFormat()}: Tests input format factory method
+    \item \texttt{testCreateOutputFormat()}: Tests output format factory method
+\end{enumerate}
+
+\textbf{Boundary Cases Tested}:
+\begin{enumerate}
+    \item \texttt{testCreateInputFormatWithNullPrototype()}: Null prototype handling
+    \item \texttt{testFileExtensionArrayIsNotEmpty()}: Ensures exactly 2 extensions (jpg, jpeg)
+    \item \texttt{testMimeTypeArrayIsNotEmpty()}: Validates MIME type array size
+    \item \texttt{testExtensionsArrayImmutability()}: Verifies defensive copying (returned array modifications don't affect provider)
+    \item \texttt{testBothExtensionsAreSupported()}: Boundary test confirming both .jpg and .jpeg work
+\end{enumerate}
+
+\textbf{Java Assertions for Invariants}:
+\begin{verbatim}
+assert extensions.length == 2 :
+    JPEG should have exactly 2 extensions (jpg, jpeg);
+assert ext.equals(jpg) || ext.equals(jpeg) :
+    Extension must be 'jpg' or 'jpeg';
+\end{verbatim}
+
+\subsubsection{ImageInputFormatTest}
+
+\textbf{Purpose}: Tests the core domain logic for reading image files and creating input formats.
+
+\textbf{Best Case Scenarios Tested}:
+\begin{enumerate}
+    \item \texttt{testGetFileFilter()}: Verifies file filter creation for file chooser dialogs
+    \item \texttt{testGetFileExtensionsPng()}: Tests PNG format returns correct extension
+    \item \texttt{testGetFileExtensionsJpeg()}: Tests JPEG format returns both extensions
+    \item \texttt{testGetInputFormatAccessory()}: Confirms no custom UI accessory (returns null)
+    \item \texttt{testConstructorWithValidParameters()}: Tests successful construction with all valid params
+\end{enumerate}
+
+\textbf{Boundary Cases Tested}:
+\begin{enumerate}
+    \item \texttt{testConstructorWithNullPrototype()}: Null prototype handling
+    \item \texttt{testGetFileExtensionsReturnsCopy()}: Verifies defensive copying (returns new array each time)
+    \item \texttt{testFileExtensionsImmutability()}: Ensures modifying returned array doesn't affect internal state
+    \item \texttt{testEmptyFileExtensionsArray()}: Tests handling of empty extensions array
+    \item \texttt{testConstructorClonesArrays()}: Verifies constructor creates defensive copies
+    \item \texttt{testMultipleExtensionsHandling()}: Tests formats with 3+ extensions
+\end{enumerate}
+
+\textbf{Mockito Usage for Dependency Isolation}:
+\begin{verbatim}
+@Mock
+private ImageHolderFigure mockPrototype;
+
+@Test
+public void testConstructorWithMockedPrototype() {
+    when(mockPrototype.clone()).thenReturn(mockPrototype);
+
+    ImageInputFormat format = new ImageInputFormat(
+        mockPrototype, TEST, Test,
+        new String[]{test}, new String[]{image/test}
+    );
+
+    assertThat(format).isNotNull();
+}
+\end{verbatim}
+
+This test isolates \texttt{ImageInputFormat} from the concrete \texttt{ImageFigure} implementation by using a mock. The test verifies that \texttt{ImageInputFormat} correctly uses the prototype without depending on \texttt{ImageFigure}'s internal behavior.
+
+\textbf{Test Data Creation}:
+The test class includes a \texttt{createTestImageFiles()} method that generates temporary PNG and JPEG images for testing. These files are created in \texttt{setUp()} and deleted in \texttt{tearDown()}, ensuring test isolation and no side effects.
+
+\textbf{Java Assertions for Invariants}:
+\begin{verbatim}
+assert extensions != null : Extensions array must not be null;
+assert extensions.length > 0 :
+    Extensions array must not be empty for valid format;
+for (String ext : extensions) {
+    assert ext != null : Individual extension must not be null;
+    assert !ext.isEmpty() : Individual extension must not be empty;
+}
+\end{verbatim}
+
+\subsection{Testing Methodology}
+
+\subsubsection{Single Code-Path Principle}
+
+As required by the assignment, each unit test follows the principle of testing \textit{a single code-path through a single method}. Examples:
+
+\begin{itemize}
+    \item \texttt{testGetFormatName()} tests \textit{only} the \texttt{getFormatName()} method
+    \item \texttt{testGetFileExtensions()} tests \textit{only} the \texttt{getFileExtensions()} method
+    \item \texttt{testCreateInputFormat()} tests the factory method but uses mocks to avoid dependencies
+\end{itemize}
+
+When a method's execution would pass outside the method being tested, we use \textbf{Mockito mocks} to stub the dependency and maintain single-path isolation.
+
+\subsubsection{Best Case vs. Boundary Case Testing}
+
+\textbf{Best Case Tests} verify normal, expected behavior:
+\begin{itemize}
+    \item PNG format name is PNG
+    \item JPEG format supports jpg and jpeg extensions
+    \item Registry can create input and output formats
+\end{itemize}
+
+\textbf{Boundary Case Tests} explore edge conditions:
+\begin{itemize}
+    \item Empty strings as extensions
+    \item Null parameters
+    \item Case-insensitive format checking (PNG, png, PnG)
+    \item Array immutability (defensive copying)
+    \item Unsupported format extensions
+\end{itemize}
+
+\subsubsection{Use of Java Assertions for Invariants}
+
+Java assertions (\texttt{assert}) are used to test \textit{invariants}—conditions that should \textbf{never} happen in a correct implementation. As per the assignment:
+
+\begin{quote}
+    \textit{Assertions should be used to check something that should never happen. An assertion should stop the program from running, but an exception should let the program continue running.}
+\end{quote}
+
+\textbf{Examples from the test suite}:
+\begin{enumerate}
+    \item \textbf{Invariant}: Providers list is never null or empty
+    \begin{verbatim}
+    assert providers != null : Providers list should never be null;
+    assert !providers.isEmpty() : Providers list should never be empty;
+    \end{verbatim}
+
+    \item \textbf{Invariant}: File extensions array is never null, contains no null elements
+    \begin{verbatim}
+    assert extensions != null : File extensions must never be null;
+    for (String ext : extensions) {
+        assert ext != null : Individual extension must not be null;
+    }
+    \end{verbatim}
+
+    \item \textbf{Invariant}: MIME types follow correct format
+    \begin{verbatim}
+    assert mime.contains(/) : Mime type must contain '/' separator;
+    assert mime.startsWith(image/) : Mime type must start with 'image/';
+    \end{verbatim}
+\end{enumerate}
+
+If any of these assertions fail, the test immediately stops with an \texttt{AssertionError}, indicating a fundamental contract violation in the code.
+
+\subsubsection{Test Execution and Results}
+
+\textbf{Command to run tests}:
+\begin{verbatim}
+cd /home/tej/JHotDraw/jhotdraw-core
+mvn test -Dtest=PngFormatProviderTest,JpegFormatProviderTest,\
+ImageInputFormatTest,ImageFormatRegistryTest
+\end{verbatim}
+
+\textbf{Results}:
+\begin{verbatim}
+Tests run: 76, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+\end{verbatim}
+
+All 76 tests pass, confirming that:
+\begin{itemize}
+    \item PNG format support works correctly
+    \item JPEG format support (including both .jpg and .jpeg) works correctly
+    \item The registry properly manages format providers
+    \item Input format creation and file filtering work as expected
+    \item All boundary cases are handled correctly
+    \item All invariants hold true
+\end{itemize}
+
+\subsection{Test Coverage by User Story Element}
+
+\begin{table}[ht]
+    \centering
+    \caption{Feature Verification Mapping}
+    \begin{tabular}{|p{6cm}|p{9cm}|}
+        \hline
+        \textbf{User Story Element} & \textbf{Tests Verifying} \\
+        \hline
+        open various formats & \texttt{testPngFormatSupported()}, \texttt{testJpegFormatSupported()}, \texttt{testProviderCount()} \\
+        \hline
+        (PNG, JPEG) & \texttt{testPngProviderProperties()}, \texttt{testJpegProviderProperties()}, \texttt{testGetFileExtensions*()} \\
+        \hline
+        work on top of my previous work & \texttt{testCreateInputFormat*()}, \texttt{testGetFileFilter()}, \texttt{testRead*()} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Verification Summary}
+
+The comprehensive test suite demonstrates that the image format support feature is:
+
+\begin{enumerate}
+    \item \textbf{Functionally Correct}: All best-case scenarios pass, proving PNG and JPEG files can be opened
+    \item \textbf{Robust}: Boundary cases are handled gracefully without crashes
+    \item \textbf{Maintainable}: Tests use mocks to isolate dependencies, making them fast and reliable
+    \item \textbf{Well-Documented}: Each test has descriptive names and AssertJ's fluent assertions explain what is being verified
+    \item \textbf{Invariant-Safe}: Java assertions ensure critical contracts are never violated
+\end{enumerate}
+
+The feature has been \textbf{fully verified through automated unit testing} with 76 passing tests covering best case scenarios, boundary conditions, mock-based isolation, and invariant checking.
+

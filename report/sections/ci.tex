@@ -1,0 +1,204 @@
+\chapter{Continuous Integration}\label{ch:continuous-integration}
+CI (Continuous Integration) is the process of integrating code changes in a repository, to automatically build, test and merge said code changes into the next branch in the environment hierarchy (for example: dev branch $\rightarrow$ testing branch $\rightarrow$ prod). By utilizing CI, developers can create customizable workflows that help facilitate safer and more reliable deployments.
+
+
+\section{How CI was implemented}
+
+For the JHotDraw project, Continuous Integration could have been implemented using GitHub Actions, which provides native integration with the GitHub repository. The CI pipeline would automatically trigger on specific events such as push operations, pull requests, or manual workflow dispatches.
+
+\subsection{CI Pipeline Structure}
+
+The proposed CI pipeline would consist of the following stages:
+
+\begin{enumerate}
+    \item \textbf{Build Stage}: Compile the Java project using Maven or Gradle, ensuring all dependencies are properly resolved and the code compiles without errors.
+
+    \item \textbf{Unit Test Stage}: Execute all unit tests (as described in Chapter~\ref{ch:unit-test}) including tests for \texttt{PngFormatProvider}, \texttt{JpegFormatProvider}, \texttt{ImageFormatRegistry}, and \texttt{ImageInputFormat}.
+
+    \item \textbf{BDD Test Stage}: Run BDD tests (as described in Chapter~\ref{ch:bdd}) to validate user-facing scenarios for image format support.
+
+    \item \textbf{Code Quality Analysis}: Use tools like SonarQube or Checkstyle to analyze code quality, check for code smells, and ensure adherence to coding standards.
+
+    \item \textbf{Coverage Report}: Generate test coverage reports using JaCoCo to ensure adequate test coverage of the new image format functionality.
+
+    \item \textbf{Artifact Generation}: Package the application as a JAR file for distribution.
+\end{enumerate}
+
+\subsection{GitHub Actions Workflow}
+
+A sample GitHub Actions workflow file (\texttt{.github/workflows/ci.yml}) would include:
+
+\begin{lstlisting}[language=yaml, caption=GitHub Actions CI Workflow]
+name: Java CI with Maven
+
+on:
+  push:
+    branches: [ develop, main ]
+  pull_request:
+    branches: [ develop, main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up JDK 11
+      uses: actions/setup-java@v3
+      with:
+        java-version: '11'
+        distribution: 'temurin'
+
+    - name: Build with Maven
+      run: mvn clean compile
+
+    - name: Run Unit Tests
+      run: mvn test
+
+    - name: Run Integration Tests
+      run: mvn verify
+
+    - name: Generate Coverage Report
+      run: mvn jacoco:report
+
+    - name: Upload Coverage to Codecov
+      uses: codecov/codecov-action@v3
+
+    - name: Build Package
+      run: mvn package -DskipTests
+\end{lstlisting}
+
+\subsection{Benefits of CI Integration}
+
+Implementing CI for the JHotDraw image format extension would provide several benefits:
+
+\begin{itemize}
+    \item \textbf{Early Bug Detection}: Automated tests run on every commit would catch integration issues immediately.
+    \item \textbf{Code Quality Assurance}: Ensures that new code meets quality standards before merging.
+    \item \textbf{Collaboration Support}: Multiple developers can work on different features with confidence that conflicts will be detected early.
+    \item \textbf{Documentation}: The CI pipeline serves as executable documentation of the build and test process.
+    \item \textbf{Deployment Readiness}: Successful CI builds indicate the code is ready for deployment.
+\end{itemize}
+
+\section{Git version control}
+
+Version control using Git is essential for managing the JHotDraw codebase changes. The repository structure supports collaboration among team members and tracks the evolution of the image format support feature.
+
+\subsection{Repository Structure}
+
+The JHotDraw repository at \texttt{https://github.com/Tjens23/JHotDraw} would be organized with:
+
+\begin{itemize}
+    \item \textbf{Main Branch}: Contains production-ready, stable code
+    \item \textbf{Develop Branch}: Integration branch for features under development
+    \item \textbf{Feature Branches}: Individual branches for specific features (e.g., \texttt{feature/png-support}, \texttt{feature/jpeg-support})
+    \item \textbf{Release Branches}: Branches for preparing releases
+    \item \textbf{Hotfix Branches}: For urgent fixes to production code
+\end{itemize}
+
+\subsection{Commit Strategy}
+
+A disciplined commit strategy would include:
+
+\begin{itemize}
+    \item \textbf{Atomic Commits}: Each commit represents a single logical change
+    \item \textbf{Descriptive Messages}: Clear commit messages following the format: \texttt{[Type] Brief description}
+    \begin{itemize}
+        \item Example: \texttt{[Feature] Add PngFormatProvider implementation}
+        \item Example: \texttt{[Refactor] Extract ImageFormatRegistry from ImageInputFormat}
+        \item Example: \texttt{[Test] Add unit tests for JpegFormatProvider}
+    \end{itemize}
+    \item \textbf{Reference Issues}: Link commits to issue tracker items for traceability
+\end{itemize}
+
+\subsection{GitFlow}
+
+GitFlow is a branching model for Git that separates production-ready code from ongoing development and organizes work into clearly defined branch types (main, develop, feature, release, and hotfix) to support parallel development and structured releases.
+
+\subsubsection{GitFlow Workflow for Image Format Feature}
+
+The implementation of image format support in JHotDraw would follow this GitFlow workflow:
+
+\begin{enumerate}
+    \item \textbf{Feature Development}:
+    \begin{itemize}
+        \item Create feature branch: \texttt{git checkout -b feature/image-format-support develop}
+        \item Implement \texttt{ImageFormatProvider} interface
+        \item Implement \texttt{PngFormatProvider} and \texttt{JpegFormatProvider}
+        \item Refactor \texttt{ImageInputFormat} and \texttt{ImageOutputFormat}
+        \item Add unit tests and BDD tests
+        \item Commit changes with descriptive messages
+    \end{itemize}
+
+    \item \textbf{Integration}:
+    \begin{itemize}
+        \item Merge \texttt{develop} into feature branch to resolve conflicts early
+        \item Run CI pipeline to verify all tests pass
+        \item Create pull request from \texttt{feature/image-format-support} to \texttt{develop}
+        \item Conduct code review
+        \item Merge after approval and successful CI build
+    \end{itemize}
+
+    \item \textbf{Release Preparation}:
+    \begin{itemize}
+        \item Create release branch: \texttt{git checkout -b release/1.0.0 develop}
+        \item Final testing and bug fixes
+        \item Update version numbers and documentation
+        \item Merge to \texttt{main} and tag: \texttt{git tag -a v1.0.0 -m "Release 1.0.0 with image format support"}
+        \item Merge back to \texttt{develop}
+    \end{itemize}
+
+    \item \textbf{Hotfixes} (if needed):
+    \begin{itemize}
+        \item Create hotfix branch from \texttt{main}: \texttt{git checkout -b hotfix/image-loading-bug main}
+        \item Fix critical bug
+        \item Merge to both \texttt{main} and \texttt{develop}
+        \item Tag new version: \texttt{git tag -a v1.0.1 -m "Hotfix for image loading"}
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{Branch Protection Rules}
+
+To enforce quality and prevent accidental commits, the following branch protection rules would be configured:
+
+\begin{itemize}
+    \item \textbf{Main Branch}:
+    \begin{itemize}
+        \item Require pull request reviews before merging
+        \item Require status checks to pass (CI build and tests)
+        \item Require branches to be up to date before merging
+        \item No direct commits allowed
+    \end{itemize}
+
+    \item \textbf{Develop Branch}:
+    \begin{itemize}
+        \item Require status checks to pass
+        \item Allow squash merging for cleaner history
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Advantages of GitFlow for JHotDraw}
+
+Using GitFlow for the image format feature development provides:
+
+\begin{itemize}
+    \item \textbf{Parallel Development}: Multiple team members can work on different aspects (PNG support, JPEG support, testing) simultaneously without conflicts
+    \item \textbf{Isolation}: Experimental changes don't affect the stable codebase
+    \item \textbf{Clear Process}: Well-defined workflow for feature integration, releases, and hotfixes
+    \item \textbf{Quality Gates}: Integration points where code review and CI validation occur
+    \item \textbf{Traceability}: Clear history of when features were added and released
+\end{itemize}
+
+\subsection{Integration with CI}
+
+GitFlow branches trigger different CI behaviors:
+
+\begin{itemize}
+    \item \textbf{Feature branches}: Run full test suite, generate coverage reports
+    \item \textbf{Develop branch}: Run tests, quality analysis, generate artifacts
+    \item \textbf{Release branches}: Run full test suite, security scans, generate release candidates
+    \item \textbf{Main branch}: Deploy to production, create release artifacts, update documentation
+\end{itemize}
+
+This integration ensures that code quality is maintained throughout the development lifecycle and that only tested, reviewed code reaches production.

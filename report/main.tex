@@ -2,16 +2,21 @@
 \usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+    pdftitle={Your Title},
+    pdfpagemode=FullScreen,
+    bookmarks=true,
+    bookmarksnumbered=true
+}
 \usepackage{bookmark}
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{listings}
 \usepackage{xcolor}
-\usepackage{totcount}
-
-% Create and register counter for characters
-\newcounter{chars}
-\regtotcounter{chars}
 
 % Configure listings for Java
 \lstset{
@@ -41,12 +46,18 @@
 \date{\today}
 \maketitle  
 \tableofcontents
-\include{sections/ChangeRequest}
-\include{sections/ConceptLocation}
-\include{sections/impact}
-\include{sections/refactoring}
+\clearpage
+\input{sections/ChangeRequest}
+\input{sections/ConceptLocation}
+\input{sections/impact}
+\input{sections/refactoring}
+\input{sections/refactoringimp}
+\input{sections/solid}
+\input{sections/bdd}
+\input{sections/unit-test}
+\input{sections/ci}
+\input{sections/conclusion}
 
-% Bibliography
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 

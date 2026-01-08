@@ -1,0 +1,1003 @@
+\chapter{SOLID Principles and Clean Architecture}
+
+\section*{User Story}
+\textit{``As a user, I want to be able to open various formats (PNG, JPEG) so I can work on top of my previous work.''}
+\addcontentsline{toc}{section}{User Story}
+
+\section{SOLID Principles in Context}
+
+This section demonstrates how each SOLID principle is exemplified in the implementation of image format support (PNG and JPEG) within the JHotDraw framework.
+
+\subsection{Single Responsibility Principle (SRP)}
+
+\textbf{Definition:} A class should have one, and only one, reason to change.
+
+\subsubsection{Example 1: ImageFormatProvider Interface}
+
+The \texttt{ImageFormatProvider} interface has a single responsibility: to provide metadata about an image format and create corresponding format handlers.
+
+\begin{lstlisting}[caption={ImageFormatProvider - Single responsibility for format metadata}]
+public interface ImageFormatProvider {
+    String getFormatName();
+    String getDescription();
+    String[] getFileExtensions();
+    String[] getMimeTypes();
+    InputFormat createInputFormat(ImageHolderFigure prototype);
+    OutputFormat createOutputFormat();
+}
+\end{lstlisting}
+
+\textbf{Why it adheres to SRP:}
+\begin{itemize}
+    \item It only changes if the metadata requirements for image formats change.
+    \item It does not handle image I/O, drawing, or application logic.
+    \item Each implementing class (e.g., \texttt{PngFormatProvider}) only describes one specific format.
+\end{itemize}
+
+\subsubsection{Example 2: ImageFormatRegistry}
+
+The registry class has one responsibility: managing the collection of available format providers.
+
+\begin{lstlisting}[caption={ImageFormatRegistry - Single responsibility for provider management}]
+public final class ImageFormatRegistry {
+    private static final List<ImageFormatProvider> providers = new ArrayList<>();
+
+    public static void registerProvider(ImageFormatProvider provider) {
+        if (provider != null && !providers.contains(provider)) {
+            providers.add(provider);
+        }
+    }
+
+    public static boolean isFormatSupported(String extension) {
+        String ext = extension.toLowerCase();
+        for (ImageFormatProvider provider : providers) {
+            for (String supported : provider.getFileExtensions()) {
+                if (supported.equalsIgnoreCase(ext)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+}
+\end{lstlisting}
+
+\textbf{Why it adheres to SRP:}
+\begin{itemize}
+    \item Changes only if provider registration logic needs modification.
+    \item Does not parse images, render figures, or handle UI interactions.
+    \item Serves as a centralized lookup service without additional responsibilities.
+\end{itemize}
+
+\subsubsection{Example 3: PngFormatProvider}
+
+Each concrete provider has one responsibility: providing information about a specific image format.
+
+\begin{lstlisting}[caption={PngFormatProvider - Single responsibility for PNG metadata}]
+public class PngFormatProvider implements ImageFormatProvider {
+    @Override
+    public String getFormatName() {
+        return "PNG";
+    }
+
+    @Override
+    public String[] getFileExtensions() {
+        return new String[]{"png"};
+    }
+
+    @Override
+    public InputFormat createInputFormat(ImageHolderFigure prototype) {
+        return new ImageInputFormat(
+            prototype,
+            getFormatName(),
+            getDescription(),
+            getFileExtensions(),
+            getMimeTypes()
+        );
+    }
+}
+\end{lstlisting}
+
+\textbf{Reason to change:} Only if PNG-specific metadata or configuration changes.
+
+\subsection{Open/Closed Principle (OCP)}
+
+\textbf{Definition:} Software entities should be open for extension but closed for modification.
+
+\subsubsection{Example 1: Adding New Formats Without Modification}
+
+The system can support new image formats (e.g., WebP, TIFF) without modifying existing code:
+
+\begin{lstlisting}[caption={Extension without modification - WebP support}]
+// NEW CLASS - No existing code modified
+public class WebPFormatProvider implements ImageFormatProvider {
+    @Override
+    public String getFormatName() {
+        return "WebP";
+    }
+
+    @Override
+    public String[] getFileExtensions() {
+        return new String[]{"webp"};
+    }
+
+    @Override
+    public String[] getMimeTypes() {
+        return new String[]{"image/webp"};
+    }
+
+    @Override
+    public InputFormat createInputFormat(ImageHolderFigure prototype) {
+        return new ImageInputFormat(
+            prototype,
+            getFormatName(),
+            getDescription(),
+            getFileExtensions(),
+            getMimeTypes()
+        );
+    }
+
+    @Override
+    public OutputFormat createOutputFormat() {
+        return new ImageOutputFormat(
+            getFormatName(),
+            getDescription(),
+            "webp",
+            BufferedImage.TYPE_INT_ARGB
+        );
+    }
+}
+\end{lstlisting}
+
+\subsubsection{Example 2: Service Provider Interface (SPI) Extension}
+
+The registry automatically discovers new providers using Java's ServiceLoader mechanism:
+
+\begin{lstlisting}[caption={Registry initialization - open for extension}]
+static {
+    // Core formats registered directly
+    registerProvider(new PngFormatProvider());
+    registerProvider(new JpegFormatProvider());
+
+    // Additional providers loaded via SPI - no code change needed
+    ServiceLoader<ImageFormatProvider> loader =
+        ServiceLoader.load(ImageFormatProvider.class);
+    for (ImageFormatProvider provider : loader) {
+        registerProvider(provider);
+    }
+}
+\end{lstlisting}
+
+\textbf{To add WebP support:}
+\begin{enumerate}
+    \item Create \texttt{WebPFormatProvider} class
+    \item Add entry to \texttt{META-INF/services/org.jhotdraw.draw.io.ImageFormatProvider}:
+    \begin{verbatim}
+    org.jhotdraw.draw.io.WebPFormatProvider
+    \end{verbatim}
+    \item No changes to \texttt{ImageFormatRegistry}, \texttt{ImageInputFormat}, or application code
+\end{enumerate}
+
+\subsubsection{Example 3: Client Code Remains Unchanged}
+
+Application code using the registry does not need modification when new formats are added:
+
+\begin{lstlisting}[caption={Client code from SVGDrawingPanel - closed for modification}]
+public Drawing createDrawing() {
+    Drawing drawing = new QuadTreeDrawing();
+
+    LinkedList<InputFormat> inputFormats = new LinkedList<InputFormat>();
+    inputFormats.add(new SVGZInputFormat());
+    // Automatically includes PNG, JPEG, and any SPI-registered formats
+    inputFormats.addAll(
+        ImageFormatRegistry.createInputFormats(new SVGImageFigure())
+    );
+    inputFormats.add(new TextInputFormat(new SVGTextFigure()));
+    drawing.setInputFormats(inputFormats);
+
+    return drawing;
+}
+\end{lstlisting}
+
+\textbf{Result:} When WebP provider is added, the above code automatically supports WebP without any changes.
+
+\subsection{Liskov Substitution Principle (LSP)}
+
+\textbf{Definition:} Objects of a superclass should be replaceable with objects of its subclasses without breaking the application.
+
+\subsubsection{Example 1: Interchangeable Format Providers}
+
+All \texttt{ImageFormatProvider} implementations can be substituted for each other:
+
+\begin{lstlisting}[caption={LSP - Provider substitutability}]
+// Both PngFormatProvider and JpegFormatProvider can be used interchangeably
+public static List<InputFormat> createInputFormats(
+        ImageHolderFigure prototype) {
+    List<InputFormat> formats = new ArrayList<>();
+    for (ImageFormatProvider provider : providers) {
+        // Works with any ImageFormatProvider implementation
+        formats.add(provider.createInputFormat(prototype));
+    }
+    return formats;
+}
+
+// Client code works with any provider
+ImageFormatProvider provider1 = new PngFormatProvider();
+ImageFormatProvider provider2 = new JpegFormatProvider();
+ImageFormatProvider provider3 = new WebPFormatProvider();
+
+// All produce valid InputFormat objects with correct behavior
+InputFormat format1 = provider1.createInputFormat(prototype);
+InputFormat format2 = provider2.createInputFormat(prototype);
+InputFormat format3 = provider3.createInputFormat(prototype);
+\end{lstlisting}
+
+\textbf{Why LSP is satisfied:}
+\begin{itemize}
+    \item All providers implement the same interface contract
+    \item Method return types are consistent (same interface types)
+    \item No provider throws unexpected exceptions not in the interface contract
+    \item Preconditions are not strengthened (e.g., all accept same prototype type)
+    \item Postconditions are not weakened (all return valid InputFormat instances)
+\end{itemize}
+
+\subsubsection{Example 2: InputFormat Substitutability}
+
+All \texttt{InputFormat} objects created by providers are interchangeable:
+
+\begin{lstlisting}[caption={LSP - Format substitutability in application}]
+// Drawing class accepts any InputFormat implementation
+public class Drawing {
+    private List<InputFormat> inputFormats;
+
+    public void read(InputStream in, InputFormat format) throws IOException {
+        // Works with ImageInputFormat created by any provider
+        format.read(in, this);
+    }
+}
+
+// All these calls behave correctly
+drawing.read(pngStream, pngFormat);    // PNG format
+drawing.read(jpegStream, jpegFormat);  // JPEG format
+drawing.read(webpStream, webpFormat);  // WebP format
+\end{lstlisting}
+
+\subsection{Interface Segregation Principle (ISP)}
+
+\textbf{Definition:} No client should be forced to depend on methods it does not use.
+
+\subsubsection{Example 1: Separate Input and Output Formats}
+
+The design separates input and output concerns into distinct interfaces:
+
+\begin{lstlisting}[caption={ISP - Segregated interfaces}]
+// Separate interface for reading
+public interface InputFormat {
+    void read(InputStream in, Drawing drawing) throws IOException;
+    void read(URI uri, Drawing drawing) throws IOException;
+    // Only read-related methods
+}
+
+// Separate interface for writing
+public interface OutputFormat {
+    void write(OutputStream out, Drawing drawing) throws IOException;
+    void write(URI uri, Drawing drawing) throws IOException;
+    // Only write-related methods
+}
+
+// Provider can create both or just one
+public interface ImageFormatProvider {
+    InputFormat createInputFormat(ImageHolderFigure prototype);
+    OutputFormat createOutputFormat();  // Can return null if not supported
+}
+\end{lstlisting}
+
+\textbf{Benefits:}
+\begin{itemize}
+    \item Read-only clients don't depend on write methods
+    \item Some formats can be input-only (e.g., proprietary formats)
+    \item Easier to test: mock only what you need
+    \item Clear separation of concerns
+\end{itemize}
+
+\subsubsection{Example 2: Minimal ImageHolderFigure Interface}
+
+The interface only includes methods needed for image handling:
+
+\begin{lstlisting}[caption={ISP - Minimal interface for image holders}]
+public interface ImageHolderFigure extends Figure {
+    // Only image-specific methods
+    void loadImage(File f) throws IOException;
+    void loadImage(InputStream in) throws IOException;
+    BufferedImage getBufferedImage();
+    void setBufferedImage(BufferedImage image);
+    void setImageData(byte[] imageData);
+    byte[] getImageData();
+}
+\end{lstlisting}
+
+\textbf{Why this is good ISP:}
+\begin{itemize}
+    \item \texttt{ImageInputFormat} only needs image-loading methods
+    \item Non-image figures don't have these unused methods
+    \item Clear interface focused on image handling only
+\end{itemize}
+
+\subsubsection{Example 3: Provider Methods Are Cohesive}
+
+All methods in \texttt{ImageFormatProvider} are used together:
+
+\begin{lstlisting}[caption={ISP - Cohesive provider interface}]
+// File chooser creation uses metadata methods together
+public JFileChooser createFileChooser(List<ImageFormatProvider> providers) {
+    JFileChooser chooser = new JFileChooser();
+
+    for (ImageFormatProvider provider : providers) {
+        // All metadata methods are used together
+        String description = provider.getDescription();
+        String[] extensions = provider.getFileExtensions();
+
+        FileNameExtensionFilter filter =
+            new FileNameExtensionFilter(description, extensions);
+        chooser.addChoosableFileFilter(filter);
+    }
+
+    return chooser;
+}
+\end{lstlisting}
+
+\subsection{Dependency Inversion Principle (DIP)}
+
+\textbf{Definition:} High-level modules should not depend on low-level modules. Both should depend on abstractions.
+
+\subsubsection{Example 1: Registry Depends on Abstraction}
+
+The high-level registry depends on the \texttt{ImageFormatProvider} interface, not concrete implementations:
+
+\begin{lstlisting}[caption={DIP - High-level module depends on abstraction}]
+// HIGH-LEVEL MODULE: ImageFormatRegistry
+public final class ImageFormatRegistry {
+    // Depends on ABSTRACTION (ImageFormatProvider interface)
+    private static final List<ImageFormatProvider> providers = new ArrayList<>();
+
+    public static void registerProvider(ImageFormatProvider provider) {
+        // Works with any implementation
+        if (provider != null && !providers.contains(provider)) {
+            providers.add(provider);
+        }
+    }
+
+    public static List<InputFormat> createInputFormats(
+            ImageHolderFigure prototype) {
+        List<InputFormat> formats = new ArrayList<>();
+        // Iterates over abstraction, not concrete types
+        for (ImageFormatProvider provider : providers) {
+            formats.add(provider.createInputFormat(prototype));
+        }
+        return formats;
+    }
+}
+
+// LOW-LEVEL MODULES: Concrete providers
+public class PngFormatProvider implements ImageFormatProvider { /*...*/ }
+public class JpegFormatProvider implements ImageFormatProvider { /*...*/ }
+\end{lstlisting}
+
+\textbf{Dependency flow:}
+\begin{center}
+    \texttt{ImageFormatRegistry} $\leftarrow$ \texttt{ImageFormatProvider} $\rightarrow$ \texttt{PngFormatProvider}\\
+    \texttt{ImageFormatRegistry} $\leftarrow$ \texttt{ImageFormatProvider} $\rightarrow$ \texttt{JpegFormatProvider}
+\end{center}
+
+Both high-level and low-level modules depend on the same abstraction.
+
+\subsubsection{Example 2: Application Layer Depends on Interfaces}
+
+The application layer (drawing creation) depends on abstractions, not concrete format classes:
+
+\begin{lstlisting}[caption={DIP - Application depends on abstractions}]
+// HIGH-LEVEL: Drawing setup
+public Drawing createDrawing() {
+    Drawing drawing = new QuadTreeDrawing();
+
+    // Depends on InputFormat abstraction, not ImageInputFormat
+    LinkedList<InputFormat> inputFormats = new LinkedList<InputFormat>();
+
+    // Depends on registry abstraction, not specific providers
+    inputFormats.addAll(
+        ImageFormatRegistry.createInputFormats(new SVGImageFigure())
+    );
+
+    drawing.setInputFormats(inputFormats);
+    return drawing;
+}
+
+// Drawing class depends on InputFormat interface
+public class Drawing {
+    private List<InputFormat> inputFormats;  // Abstraction
+
+    public void read(InputStream in, InputFormat format) throws IOException {
+        format.read(in, this);  // Depends on interface method
+    }
+}
+\end{lstlisting}
+
+\subsubsection{Example 3: Inversion of Control with Service Loader}
+
+The registry uses dependency injection through Java's ServiceLoader:
+
+\begin{lstlisting}[caption={DIP - Inversion of control via SPI}]
+static {
+    // Built-in providers (could also be injected)
+    registerProvider(new PngFormatProvider());
+    registerProvider(new JpegFormatProvider());
+
+    // External providers injected via ServiceLoader
+    // Registry doesn't instantiate concrete classes
+    ServiceLoader<ImageFormatProvider> loader =
+        ServiceLoader.load(ImageFormatProvider.class);
+    for (ImageFormatProvider provider : loader) {
+        registerProvider(provider);  // Abstraction injected
+    }
+}
+\end{lstlisting}
+
+\textbf{Benefits of DIP:}
+\begin{itemize}
+    \item Registry never mentions \texttt{PngFormatProvider} or \texttt{JpegFormatProvider} types
+    \item New providers can be added without modifying registry
+    \item Easy to test with mock providers
+    \item Decoupled architecture: changes to PNG implementation don't affect registry
+\end{itemize}
+
+\section{Clean Architecture in Context}
+
+Clean Architecture emphasizes separation of concerns through layered design, where dependencies point inward toward business logic. This section explains how the image format implementation follows Clean Architecture principles.
+
+\subsection{Layer Structure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{images/img.png}
+    \caption{Clean Architecture Layer Structure for Image Format Support}
+    \label{fig:clean-architecture-layers}
+\end{figure}
+
+\subsection{Layer 1: Entities (Core Business Logic)}
+
+\textbf{Purpose:} Encapsulate enterprise-wide business rules and domain objects.
+
+\subsubsection{ImageHolderFigure Interface}
+
+This is a core business entity representing the concept of a figure that can hold an image:
+
+\begin{lstlisting}[caption={Entity - ImageHolderFigure domain interface}]
+public interface ImageHolderFigure extends Figure {
+    // Core business operations on image-containing figures
+    void loadImage(File f) throws IOException;
+    void loadImage(InputStream in) throws IOException;
+    BufferedImage getBufferedImage();
+    void setBufferedImage(BufferedImage image);
+    void setImageData(byte[] imageData);
+    byte[] getImageData();
+}
+\end{lstlisting}
+
+\textbf{Characteristics:}
+\begin{itemize}
+    \item No dependencies on frameworks (ImageIO, file systems)
+    \item No dependencies on UI or I/O details
+    \item Pure domain concept: ``A figure that can hold an image''
+    \item Stable: rarely changes unless business rules change
+\end{itemize}
+
+\subsubsection{ImageFigure Implementation}
+
+Concrete entity implementing business logic:
+
+\begin{lstlisting}[caption={Entity - ImageFigure with business logic}]
+public class ImageFigure extends AbstractAttributedDecoratedFigure
+        implements ImageHolderFigure {
+
+    private Rectangle2D.Double rectangle;
+    private byte[] imageData;
+    private transient BufferedImage bufferedImage;
+
+    // Business logic: managing image data and display bounds
+    @Override
+    protected void drawFigure(Graphics2D g) {
+        if (get(FILL_COLOR) != null) {
+            g.setColor(get(FILL_COLOR));
+            drawFill(g);
+        }
+        drawImage(g);
+        // ... rendering logic
+    }
+
+    @Override
+    public void setBounds(Point2D.Double anchor, Point2D.Double lead) {
+        rectangle.x = Math.min(anchor.x, lead.x);
+        rectangle.y = Math.min(anchor.y, lead.y);
+        rectangle.width = Math.max(0.1, Math.abs(lead.x - anchor.x));
+        rectangle.height = Math.max(0.1, Math.abs(lead.y - anchor.y));
+    }
+}
+\end{lstlisting}
+
+\subsection{Layer 2: Use Cases (Application Business Rules)}
+
+\textbf{Purpose:} Orchestrate the flow of data to and from entities, implementing application-specific business rules.
+
+\subsubsection{ImageFormatRegistry Use Case}
+
+This represents the use case: ``Discover and manage available image formats'':
+
+\begin{lstlisting}[caption={Use Case - Format registry orchestration}]
+public final class ImageFormatRegistry {
+    private static final List<ImageFormatProvider> providers = new ArrayList<>();
+
+    // Use case: Register a format provider
+    public static void registerProvider(ImageFormatProvider provider) {
+        if (provider != null && !providers.contains(provider)) {
+            providers.add(provider);
+        }
+    }
+
+    // Use case: Check if a format is supported
+    public static boolean isFormatSupported(String extension) {
+        String ext = extension.toLowerCase();
+        for (ImageFormatProvider provider : providers) {
+            for (String supported : provider.getFileExtensions()) {
+                if (supported.equalsIgnoreCase(ext)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    // Use case: Create input formats for loading images
+    public static List<InputFormat> createInputFormats(
+            ImageHolderFigure prototype) {
+        List<InputFormat> formats = new ArrayList<>();
+        for (ImageFormatProvider provider : providers) {
+            formats.add(provider.createInputFormat(prototype));
+        }
+        return formats;
+    }
+}
+\end{lstlisting}
+
+\textbf{Characteristics:}
+\begin{itemize}
+    \item Orchestrates format provider management
+    \item Application-specific logic (not enterprise-wide)
+    \item Depends on abstractions (\texttt{ImageFormatProvider}, \texttt{ImageHolderFigure})
+    \item No knowledge of PNG/JPEG specifics or ImageIO framework
+\end{itemize}
+
+\subsection{Layer 3: Interface Adapters}
+
+\textbf{Purpose:} Convert data between the format most convenient for use cases and the format most convenient for external agencies.
+
+\subsubsection{PngFormatProvider Adapter}
+
+Adapts PNG-specific concerns to the generic provider interface:
+
+\begin{lstlisting}[caption={Adapter - PNG format to provider interface}]
+public class PngFormatProvider implements ImageFormatProvider {
+
+    @Override
+    public String getFormatName() {
+        return "PNG";
+    }
+
+    @Override
+    public String getDescription() {
+        return "Portable Network Graphics (PNG)";
+    }
+
+    @Override
+    public String[] getFileExtensions() {
+        return new String[]{"png"};  // PNG-specific
+    }
+
+    @Override
+    public String[] getMimeTypes() {
+        return new String[]{"image/png"};  // PNG-specific
+    }
+
+    @Override
+    public InputFormat createInputFormat(ImageHolderFigure prototype) {
+        // Adapts from provider interface to input format
+        return new ImageInputFormat(
+            prototype,
+            getFormatName(),
+            getDescription(),
+            getFileExtensions(),
+            getMimeTypes()
+        );
+    }
+
+    @Override
+    public OutputFormat createOutputFormat() {
+        // Adapts to output format with PNG-specific settings
+        return new ImageOutputFormat(
+            getFormatName(),
+            getDescription(),
+            "png",
+            BufferedImage.TYPE_INT_ARGB  // PNG supports transparency
+        );
+    }
+}
+\end{lstlisting}
+
+\subsubsection{JpegFormatProvider Adapter}
+
+Similar adapter for JPEG with format-specific differences:
+
+\begin{lstlisting}[caption={Adapter - JPEG format with different configuration}]
+public class JpegFormatProvider implements ImageFormatProvider {
+
+    @Override
+    public String getFormatName() {
+        return "JPEG";
+    }
+
+    @Override
+    public String[] getFileExtensions() {
+        return new String[]{"jpg", "jpeg"};  // Multiple extensions
+    }
+
+    @Override
+    public String[] getMimeTypes() {
+        return new String[]{"image/jpeg", "image/jpg"};
+    }
+
+    @Override
+    public OutputFormat createOutputFormat() {
+        return new ImageOutputFormat(
+            "JPG",
+            getDescription(),
+            "jpg",
+            BufferedImage.TYPE_INT_RGB  // JPEG doesn't support transparency
+        );
+    }
+}
+\end{lstlisting}
+
+\subsubsection{ImageInputFormat Adapter}
+
+Adapts between the framework I/O system and domain entities:
+
+\begin{lstlisting}[caption={Adapter - I/O framework to domain entities}]
+public class ImageInputFormat implements InputFormat {
+    private ImageHolderFigure prototype;
+    private String formatName;
+    private String description;
+    private String[] fileExtensions;
+    private String[] mimeTypes;
+
+    @Override
+    public void read(InputStream in, Drawing drawing) throws IOException {
+        // Adapt from external framework (ImageIO)
+        BufferedImage image = ImageIO.read(in);
+
+        if (image != null) {
+            // Adapt to domain entity (ImageHolderFigure)
+            ImageHolderFigure figure = (ImageHolderFigure) prototype.clone();
+            figure.setBufferedImage(image);
+
+            // Integrate with domain model (Drawing)
+            drawing.add(figure);
+        }
+    }
+}
+\end{lstlisting}
+
+\textbf{Adapter responsibilities:}
+\begin{itemize}
+    \item Translates between \texttt{javax.imageio.ImageIO} (framework) and \texttt{ImageHolderFigure} (entity)
+    \item Converts \texttt{InputStream} (I/O detail) to \texttt{BufferedImage} (domain concept)
+    \item Bridges external format-specific data to internal domain objects
+\end{itemize}
+
+\subsection{Layer 4: Frameworks \& Drivers}
+
+\textbf{Purpose:} External frameworks and tools that the application uses.
+
+\subsubsection{Java ImageIO Framework}
+
+The outermost layer consists of external dependencies:
+
+\begin{lstlisting}[caption={Framework layer - External dependencies}]
+// External framework: javax.imageio
+import javax.imageio.ImageIO;
+import javax.imageio.ImageReader;
+import javax.imageio.stream.ImageInputStream;
+import java.awt.image.BufferedImage;
+
+// Used only in adapter layer, never in entities or use cases
+BufferedImage image = ImageIO.read(inputStream);
+\end{lstlisting}
+
+\subsubsection{Java ServiceLoader Framework}
+
+Another external framework for plugin discovery:
+
+\begin{lstlisting}[caption={Framework layer - ServiceLoader for plugin architecture}]
+// External framework: java.util.ServiceLoader
+import java.util.ServiceLoader;
+
+static {
+    // Framework used to discover external providers
+    ServiceLoader<ImageFormatProvider> loader =
+        ServiceLoader.load(ImageFormatProvider.class);
+    for (ImageFormatProvider provider : loader) {
+        registerProvider(provider);
+    }
+}
+\end{lstlisting}
+
+\subsection{The Dependency Rule}
+
+\textbf{Core principle:} Dependencies point inward. Inner layers know nothing about outer layers.
+
+\subsubsection{Demonstration of Dependency Direction}
+
+\begin{lstlisting}[caption={Dependency rule in action}]
+// ENTITY LAYER: No outward dependencies
+public interface ImageHolderFigure extends Figure {
+    void setBufferedImage(BufferedImage image);
+    // No imports from adapter, use case, or framework layers
+}
+
+// USE CASE LAYER: Depends on entities only
+public final class ImageFormatRegistry {
+    // Depends on entity interface (inward)
+    public static List<InputFormat> createInputFormats(
+            ImageHolderFigure prototype) {  // <- Entity interface
+        // ...
+    }
+    // No imports from adapter or framework layers
+}
+
+// ADAPTER LAYER: Depends on use cases and entities
+public class ImageInputFormat implements InputFormat {
+    private ImageHolderFigure prototype;  // <- Entity (inner layer)
+
+    public void read(InputStream in, Drawing drawing) {
+        BufferedImage image = ImageIO.read(in);  // <- Framework (same layer)
+        ImageHolderFigure figure = // <- Entity (inner layer)
+            (ImageHolderFigure) prototype.clone();
+        figure.setBufferedImage(image);  // <- Entity method (inner layer)
+        drawing.add(figure);  // <- Entity (inner layer)
+    }
+}
+
+// FRAMEWORK LAYER: Purely external
+import javax.imageio.ImageIO;  // No custom code at this layer
+\end{lstlisting}
+
+\subsection{Benefits of Clean Architecture in This Implementation}
+
+\subsubsection{1. Testability}
+
+Each layer can be tested independently:
+
+\begin{lstlisting}[caption={Testing with mocked dependencies}]
+// Test use case without real I/O
+@Test
+public void testFormatRegistration() {
+    ImageFormatProvider mockProvider = mock(ImageFormatProvider.class);
+    when(mockProvider.getFormatName()).thenReturn("TEST");
+    when(mockProvider.getFileExtensions()).thenReturn(new String[]{"test"});
+
+    ImageFormatRegistry.registerProvider(mockProvider);
+
+    assertTrue(ImageFormatRegistry.isFormatSupported("test"));
+}
+
+// Test adapter without real files
+@Test
+public void testImageInputFormat() throws IOException {
+    ImageHolderFigure mockFigure = mock(ImageHolderFigure.class);
+    Drawing mockDrawing = mock(Drawing.class);
+
+    ImageInputFormat format = new ImageInputFormat(mockFigure, "PNG",
+        "Test", new String[]{"png"}, new String[]{"image/png"});
+
+    InputStream testStream = createTestImageStream();
+    format.read(testStream, mockDrawing);
+
+    verify(mockDrawing).add(any(Figure.class));
+}
+\end{lstlisting}
+
+\subsubsection{2. Independence from Frameworks}
+
+Business logic doesn't depend on ImageIO:
+
+\begin{lstlisting}[caption={Framework-independent business logic}]
+// Entity layer: No ImageIO dependency
+public class ImageFigure implements ImageHolderFigure {
+    private BufferedImage bufferedImage;  // Standard Java type
+
+    @Override
+    public void setBufferedImage(BufferedImage image) {
+        this.bufferedImage = image;
+        // Business logic - no ImageIO calls
+        if (image != null) {
+            rectangle.width = image.getWidth();
+            rectangle.height = image.getHeight();
+        }
+    }
+}
+
+// Could switch from ImageIO to another library (e.g., Apache Commons Imaging)
+// Only adapter layer would change, entities remain untouched
+\end{lstlisting}
+
+\subsubsection{3. Plugin Architecture}
+
+External modules can extend functionality without modifying core:
+
+\begin{lstlisting}[caption={External plugin example}]
+// External plugin JAR: my-image-formats.jar
+package com.example.imageformats;
+
+public class TiffFormatProvider implements ImageFormatProvider {
+    @Override
+    public String getFormatName() { return "TIFF"; }
+
+    @Override
+    public String[] getFileExtensions() { return new String[]{"tif", "tiff"}; }
+
+    @Override
+    public InputFormat createInputFormat(ImageHolderFigure prototype) {
+        return new TiffInputFormat(prototype);
+    }
+
+    @Override
+    public OutputFormat createOutputFormat() {
+        return new TiffOutputFormat();
+    }
+}
+
+// META-INF/services/org.jhotdraw.draw.io.ImageFormatProvider
+com.example.imageformats.TiffFormatProvider
+
+// Core application automatically discovers and uses this provider
+// No recompilation of core needed
+\end{lstlisting}
+
+\subsubsection{4. Maintainability}
+
+Changes are localized to appropriate layers:
+
+\begin{center}
+    \begin{tabular}{|p{4cm}|p{4cm}|p{5cm}|}
+        \hline
+        \textbf{Change} & \textbf{Layer Affected} & \textbf{Layers Unaffected} \\
+        \hline
+        Add WebP support & Adapter (new \texttt{WebPFormatProvider}) & Entity, Use Case, other adapters \\
+        \hline
+        Change ImageIO to Apache Commons & Adapter (modify \texttt{ImageInputFormat}) & Entity, Use Case \\
+        \hline
+        Add format priority sorting & Use Case (\texttt{ImageFormatRegistry}) & Entity, Adapter, Framework \\
+        \hline
+        Change image storage from \texttt{BufferedImage} to custom type & Entity (\texttt{ImageHolderFigure}, \texttt{ImageFigure}) & Use Case knows through interface only \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\subsection{Clean Architecture Principles Applied}
+
+\subsubsection{1. Abstraction at Layer Boundaries}
+
+Layers communicate through interfaces:
+
+\begin{lstlisting}[caption={Interface boundaries between layers}]
+// Use Case -> Entity boundary
+ImageHolderFigure prototype;  // Interface, not concrete class
+
+// Adapter -> Use Case boundary
+ImageFormatProvider provider;  // Interface, not concrete provider
+
+// Application -> Adapter boundary
+InputFormat format;  // Interface, not concrete format
+\end{lstlisting}
+
+\subsubsection{2. The Dependency Inversion Principle Enforces Clean Architecture}
+
+All dependencies point inward through abstractions:
+
+\begin{lstlisting}[caption={Dependency inversion across layers}]
+// High-level (Use Case) depends on abstraction
+public static List<InputFormat> createInputFormats(
+        ImageHolderFigure prototype) {  // <- Abstraction
+    for (ImageFormatProvider provider : providers) {  // <- Abstraction
+        formats.add(provider.createInputFormat(prototype));
+    }
+}
+
+// Low-level (Adapter) implements abstraction
+public class PngFormatProvider implements ImageFormatProvider {
+    // Concrete implementation
+}
+
+// Both depend on the same abstraction (ImageFormatProvider)
+// High-level doesn't depend on low-level concrete class
+\end{lstlisting}
+
+\subsubsection{3. Crossing Boundaries}
+
+Data crosses boundaries in simple forms:
+
+\begin{lstlisting}[caption={Simple data crossing boundaries}]
+// Data flows from Framework -> Adapter -> Entity
+BufferedImage image = ImageIO.read(in);  // Framework layer
+figure.setBufferedImage(image);           // Cross to Entity layer
+
+// Simple data types cross boundaries, not complex objects
+String extension = "png";  // Simple string
+boolean supported = ImageFormatRegistry.isFormatSupported(extension);
+
+// DTOs or primitives cross, not framework-specific objects
+\end{lstlisting}
+
+\subsection{Clean Architecture Benefits}
+
+\begin{enumerate}
+    \item \textbf{Independent of Frameworks}: Business logic in entities doesn't depend on ImageIO
+
+    \item \textbf{Testable}: Each layer can be tested in isolation with mocks
+
+    \item \textbf{Independent of UI}: Image loading logic works regardless of UI framework
+
+    \item \textbf{Independent of Database}: Could persist images differently without changing business logic
+
+    \item \textbf{Independent of External Agencies}: Can swap ImageIO for another library by only changing adapters
+\end{enumerate}
+
+\subsection{Design Patterns Used}
+
+\begin{itemize}
+    \item \textbf{Provider Pattern}: \texttt{ImageFormatProvider} interface with multiple implementations
+    \item \textbf{Service Provider Interface (SPI)}: Java ServiceLoader for plugin discovery
+    \item \textbf{Registry Pattern}: \texttt{ImageFormatRegistry} for centralized provider management
+    \item \textbf{Adapter Pattern}: \texttt{ImageInputFormat} adapts framework to domain
+    \item \textbf{Prototype Pattern}: \texttt{ImageHolderFigure} cloned to create new figure instances
+    \item \textbf{Factory Method}: \texttt{createInputFormat()} and \texttt{createOutputFormat()}
+\end{itemize}
+
+\subsection{Key Takeaways for Future Maintenance}
+
+\begin{enumerate}
+    \item \textbf{To add a new image format}:
+    \begin{itemize}
+        \item Create a new class implementing \texttt{ImageFormatProvider}
+        \item Register via ServiceLoader or direct registration
+        \item No modification to existing code required
+    \end{itemize}
+
+    \item \textbf{To change I/O framework}:
+    \begin{itemize}
+        \item Modify adapter layer (\texttt{ImageInputFormat})
+        \item Entity and use case layers remain unchanged
+    \end{itemize}
+
+    \item \textbf{To add format validation}:
+    \begin{itemize}
+        \item Modify use case layer (\texttt{ImageFormatRegistry})
+        \item Adapter and entity layers remain unchanged
+    \end{itemize}
+
+    \item \textbf{To test new functionality}:
+    \begin{itemize}
+        \item Mock interfaces at layer boundaries
+        \item Test each layer independently
+        \item Integration tests verify cross-layer behavior
+    \end{itemize}
+\end{enumerate}
+

@@ -1,30 +1,198 @@
-\contentsline {chapter}{\numberline {1}Change Request}{2}{chapter.1}%
-\contentsline {chapter}{\numberline {2}Concept Location}{3}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Review section: Basic Steps of the search of Concept Location}{3}{section.2.1}%
-\contentsline {subsection}{\numberline {2.1.1}Steps Applied to Our User Story:}{3}{subsection.2.1.1}%
-\contentsline {section}{\numberline {2.2}Difference between Grep and Dependency Search}{4}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Differences Between Dynamic and Static Analysis}{6}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Static Analysis}{6}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Dynamic Analysis}{6}{subsection.2.3.2}%
-\contentsline {chapter}{\numberline {3}Impact Analysis}{9}{chapter.3}%
-\contentsline {subsection}{\numberline {3.0.1}Reflections on the Purpose of Impact Analysis}{9}{subsection.3.0.1}%
-\contentsline {subsection}{\numberline {3.0.2}The Impact Analysis Process}{10}{subsection.3.0.2}%
-\contentsline {subsection}{\numberline {3.0.3}Package Analysis}{10}{subsection.3.0.3}%
-\contentsline {subsection}{\numberline {3.0.4}Key Observations}{10}{subsection.3.0.4}%
-\contentsline {chapter}{\numberline {4}Refactoring Patterns and Code Smells}{12}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Code Smell Identification}{12}{section.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}Code Smell 1: Duplicate Code}{12}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {4.1.2}Code Smell 2: Long Method}{13}{subsection.4.1.2}%
-\contentsline {subsection}{\numberline {4.1.3}Code Smell 3: Primitive Obsession}{15}{subsection.4.1.3}%
-\contentsline {subsection}{\numberline {4.1.4}Rationale for Refactoring}{17}{subsection.4.1.4}%
-\contentsline {subsubsection}{Why Is It Good to Do the Refactoring?}{17}{section*.2}%
-\contentsline {subsection}{\numberline {4.1.5}Refactoring Strategy}{17}{subsection.4.1.5}%
-\contentsline {subsubsection}{Step 1: Ensure Test Coverage}{17}{section*.3}%
-\contentsline {subsection}{\numberline {4.1.6}Step 2: Apply Compose Method}{17}{subsection.4.1.6}%
-\contentsline {subsection}{\numberline {4.1.7}Step 3: Introduce Value Objects}{18}{subsection.4.1.7}%
-\contentsline {subsection}{\numberline {4.1.8}Step 4: Continuous Integration}{18}{subsection.4.1.8}%
-\contentsline {subsubsection}{Applied Refactorings from \cite {kerievsky2004refactoring}}{18}{section*.4}%
-\contentsline {subsection}{\numberline {4.1.9}Review Questions}{18}{subsection.4.1.9}%
-\contentsline {subsection}{\numberline {4.1.10}1. What is the definition of Refactoring?}{18}{subsection.4.1.10}%
-\contentsline {subsection}{\numberline {4.1.11}2. What are Refactoring Patterns?}{19}{subsection.4.1.11}%
-\contentsline {subsection}{\numberline {4.1.12}3. How do you identify code smells? Give examples.}{20}{subsection.4.1.12}%
+\contentsline {chapter}{\numberline {1}Change Request}{5}{chapter.1}%
+\contentsline {chapter}{\numberline {2}Concept Location}{6}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Review section: Basic Steps of the search of Concept Location}{6}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Steps Applied to Our User Story:}{6}{subsection.2.1.1}%
+\contentsline {section}{\numberline {2.2}Difference between Grep and Dependency Search}{7}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Differences Between Dynamic and Static Analysis}{9}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Static Analysis}{9}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Dynamic Analysis}{9}{subsection.2.3.2}%
+\contentsline {chapter}{\numberline {3}Impact Analysis}{12}{chapter.3}%
+\contentsline {subsection}{\numberline {3.0.1}Reflections on the Purpose of Impact Analysis}{12}{subsection.3.0.1}%
+\contentsline {subsection}{\numberline {3.0.2}The Impact Analysis Process}{13}{subsection.3.0.2}%
+\contentsline {subsection}{\numberline {3.0.3}Package Analysis}{13}{subsection.3.0.3}%
+\contentsline {subsection}{\numberline {3.0.4}Key Observations}{13}{subsection.3.0.4}%
+\contentsline {chapter}{\numberline {4}Refactoring Patterns and Code Smells}{15}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Code Smell Identification}{15}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Code Smell 1: Duplicate Code}{15}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Code Smell 2: Long Method}{16}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Code Smell 3: Primitive Obsession}{18}{subsection.4.1.3}%
+\contentsline {subsection}{\numberline {4.1.4}Rationale for Refactoring}{20}{subsection.4.1.4}%
+\contentsline {subsubsection}{Why Is It Good to Do the Refactoring?}{20}{section*.2}%
+\contentsline {subsection}{\numberline {4.1.5}Refactoring Strategy}{20}{subsection.4.1.5}%
+\contentsline {subsubsection}{Step 1: Ensure Test Coverage}{20}{section*.3}%
+\contentsline {subsection}{\numberline {4.1.6}Step 2: Apply Compose Method}{20}{subsection.4.1.6}%
+\contentsline {subsection}{\numberline {4.1.7}Step 3: Introduce Value Objects}{21}{subsection.4.1.7}%
+\contentsline {subsection}{\numberline {4.1.8}Step 4: Continuous Integration}{21}{subsection.4.1.8}%
+\contentsline {subsubsection}{Applied Refactorings from \cite {kerievsky2004refactoring}}{21}{section*.4}%
+\contentsline {subsection}{\numberline {4.1.9}Review Questions}{21}{subsection.4.1.9}%
+\contentsline {subsection}{\numberline {4.1.10}1. What is the definition of Refactoring?}{21}{subsection.4.1.10}%
+\contentsline {subsection}{\numberline {4.1.11}2. What are Refactoring Patterns?}{22}{subsection.4.1.11}%
+\contentsline {subsection}{\numberline {4.1.12}3. How do you identify code smells? Give examples.}{23}{subsection.4.1.12}%
+\contentsline {chapter}{\numberline {5}Refactoring Implementation}{25}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Overview of Changes}{25}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Comparison: Estimated vs. Actual Impact}{25}{subsection.5.1.1}%
+\contentsline {section}{\numberline {5.2}Classes and Methods Created or Modified}{26}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Created Classes}{26}{subsection.5.2.1}%
+\contentsline {subsubsection}{ImageFormatRegistry (New Class)}{26}{section*.5}%
+\contentsline {subsubsection}{ImageFormatProvider (New Interface)}{27}{section*.6}%
+\contentsline {subsubsection}{PngFormatProvider (New Class)}{28}{section*.7}%
+\contentsline {subsubsection}{JpegFormatProvider (New Class)}{28}{section*.8}%
+\contentsline {subsection}{\numberline {5.2.2}Modified Classes}{29}{subsection.5.2.2}%
+\contentsline {subsubsection}{ImageInputFormat (Actually Unchanged)}{29}{section*.9}%
+\contentsline {subsection}{\numberline {5.2.3}Unchanged Classes (Usage Patterns)}{29}{subsection.5.2.3}%
+\contentsline {subsubsection}{ImageOutputFormat}{29}{section*.10}%
+\contentsline {subsubsection}{Integration Points}{30}{section*.11}%
+\contentsline {section}{\numberline {5.3}Design Patterns Applied}{30}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Service Provider Interface (SPI) Pattern}{30}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Strategy Pattern}{31}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Prototype Pattern}{31}{subsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.3.4}Factory Method Pattern}{31}{subsection.5.3.4}%
+\contentsline {subsection}{\numberline {5.3.5}Registry Pattern}{32}{subsection.5.3.5}%
+\contentsline {section}{\numberline {5.4}Improved Design for Future Maintenance}{32}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Extensibility Enhancements}{32}{subsection.5.4.1}%
+\contentsline {subsubsection}{Adding New Formats}{32}{section*.12}%
+\contentsline {subsubsection}{Format-Specific Optimization}{33}{section*.13}%
+\contentsline {subsection}{\numberline {5.4.2}Testability Improvements}{33}{subsection.5.4.2}%
+\contentsline {subsubsection}{Unit Tests with Multiple Paradigms}{33}{section*.14}%
+\contentsline {subsubsection}{Test Categories}{34}{section*.15}%
+\contentsline {subsection}{\numberline {5.4.3}Future Enhancements}{34}{subsection.5.4.3}%
+\contentsline {subsubsection}{Configuration Management}{34}{section*.16}%
+\contentsline {subsubsection}{Format Capabilities Metadata}{34}{section*.17}%
+\contentsline {subsubsection}{Asynchronous Loading}{35}{section*.18}%
+\contentsline {subsubsection}{Format Conversion Pipeline}{35}{section*.19}%
+\contentsline {subsection}{\numberline {5.4.4}Maintenance Considerations}{35}{subsection.5.4.4}%
+\contentsline {subsubsection}{Dependency Management}{35}{section*.20}%
+\contentsline {subsubsection}{Error Handling}{36}{section*.21}%
+\contentsline {subsubsection}{Performance Optimization}{36}{section*.22}%
+\contentsline {section}{\numberline {5.5}Reflection on Implementation Quality}{36}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Adherence to SOLID Principles}{36}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Code Quality Metrics}{37}{subsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.5.3}Comparison with Alternative Designs}{37}{subsection.5.5.3}%
+\contentsline {subsubsection}{Alternative 1: Hard-Coded Format List}{37}{section*.23}%
+\contentsline {subsubsection}{Alternative 2: Reflection-Based Discovery}{37}{section*.24}%
+\contentsline {subsubsection}{Alternative 3: Configuration File-Based Registration}{38}{section*.25}%
+\contentsline {chapter}{\numberline {6}SOLID Principles and Clean Architecture}{39}{chapter.6}%
+\contentsline {section}{User Story}{39}{section*.26}%
+\contentsline {section}{\numberline {6.1}SOLID Principles in Context}{39}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Single Responsibility Principle (SRP)}{39}{subsection.6.1.1}%
+\contentsline {subsubsection}{Example 1: ImageFormatProvider Interface}{39}{section*.27}%
+\contentsline {subsubsection}{Example 2: ImageFormatRegistry}{40}{section*.28}%
+\contentsline {subsubsection}{Example 3: PngFormatProvider}{41}{section*.29}%
+\contentsline {subsection}{\numberline {6.1.2}Open/Closed Principle (OCP)}{41}{subsection.6.1.2}%
+\contentsline {subsubsection}{Example 1: Adding New Formats Without Modification}{41}{section*.30}%
+\contentsline {subsubsection}{Example 2: Service Provider Interface (SPI) Extension}{42}{section*.31}%
+\contentsline {subsubsection}{Example 3: Client Code Remains Unchanged}{43}{section*.32}%
+\contentsline {subsection}{\numberline {6.1.3}Liskov Substitution Principle (LSP)}{44}{subsection.6.1.3}%
+\contentsline {subsubsection}{Example 1: Interchangeable Format Providers}{44}{section*.33}%
+\contentsline {subsubsection}{Example 2: InputFormat Substitutability}{45}{section*.34}%
+\contentsline {subsection}{\numberline {6.1.4}Interface Segregation Principle (ISP)}{45}{subsection.6.1.4}%
+\contentsline {subsubsection}{Example 1: Separate Input and Output Formats}{45}{section*.35}%
+\contentsline {subsubsection}{Example 2: Minimal ImageHolderFigure Interface}{46}{section*.36}%
+\contentsline {subsubsection}{Example 3: Provider Methods Are Cohesive}{46}{section*.37}%
+\contentsline {subsection}{\numberline {6.1.5}Dependency Inversion Principle (DIP)}{47}{subsection.6.1.5}%
+\contentsline {subsubsection}{Example 1: Registry Depends on Abstraction}{47}{section*.38}%
+\contentsline {subsubsection}{Example 2: Application Layer Depends on Interfaces}{48}{section*.39}%
+\contentsline {subsubsection}{Example 3: Inversion of Control with Service Loader}{49}{section*.40}%
+\contentsline {section}{\numberline {6.2}Clean Architecture in Context}{49}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Layer Structure}{51}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}Layer 1: Entities (Core Business Logic)}{51}{subsection.6.2.2}%
+\contentsline {subsubsection}{ImageHolderFigure Interface}{51}{section*.41}%
+\contentsline {subsubsection}{ImageFigure Implementation}{51}{section*.42}%
+\contentsline {subsection}{\numberline {6.2.3}Layer 2: Use Cases (Application Business Rules)}{52}{subsection.6.2.3}%
+\contentsline {subsubsection}{ImageFormatRegistry Use Case}{52}{section*.43}%
+\contentsline {subsection}{\numberline {6.2.4}Layer 3: Interface Adapters}{53}{subsection.6.2.4}%
+\contentsline {subsubsection}{PngFormatProvider Adapter}{53}{section*.44}%
+\contentsline {subsubsection}{JpegFormatProvider Adapter}{54}{section*.45}%
+\contentsline {subsubsection}{ImageInputFormat Adapter}{55}{section*.46}%
+\contentsline {subsection}{\numberline {6.2.5}Layer 4: Frameworks \& Drivers}{56}{subsection.6.2.5}%
+\contentsline {subsubsection}{Java ImageIO Framework}{56}{section*.47}%
+\contentsline {subsubsection}{Java ServiceLoader Framework}{56}{section*.48}%
+\contentsline {subsection}{\numberline {6.2.6}The Dependency Rule}{57}{subsection.6.2.6}%
+\contentsline {subsubsection}{Demonstration of Dependency Direction}{57}{section*.49}%
+\contentsline {subsection}{\numberline {6.2.7}Benefits of Clean Architecture in This Implementation}{58}{subsection.6.2.7}%
+\contentsline {subsubsection}{1. Testability}{58}{section*.50}%
+\contentsline {subsubsection}{2. Independence from Frameworks}{59}{section*.51}%
+\contentsline {subsubsection}{3. Plugin Architecture}{59}{section*.52}%
+\contentsline {subsubsection}{4. Maintainability}{60}{section*.53}%
+\contentsline {subsection}{\numberline {6.2.8}Clean Architecture Principles Applied}{60}{subsection.6.2.8}%
+\contentsline {subsubsection}{1. Abstraction at Layer Boundaries}{60}{section*.54}%
+\contentsline {subsubsection}{2. The Dependency Inversion Principle Enforces Clean Architecture}{61}{section*.55}%
+\contentsline {subsubsection}{3. Crossing Boundaries}{61}{section*.56}%
+\contentsline {subsection}{\numberline {6.2.9}Clean Architecture Benefits}{61}{subsection.6.2.9}%
+\contentsline {subsection}{\numberline {6.2.10}Design Patterns Used}{62}{subsection.6.2.10}%
+\contentsline {subsection}{\numberline {6.2.11}Key Takeaways for Future Maintenance}{62}{subsection.6.2.11}%
+\contentsline {chapter}{\numberline {7}Behavior-Driven Development Testing}{63}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Introduction to BDD Testing}{63}{section.7.1}%
+\contentsline {section}{\numberline {7.2}BDD Framework and Tools}{63}{section.7.2}%
+\contentsline {section}{\numberline {7.3}BDD Scenario Mapping}{63}{section.7.3}%
+\contentsline {subsection}{\numberline {7.3.1}Core User Scenarios}{64}{subsection.7.3.1}%
+\contentsline {subsection}{\numberline {7.3.2}Edge Cases and System Behavior}{64}{subsection.7.3.2}%
+\contentsline {section}{\numberline {7.4}BDD Implementation Architecture}{65}{section.7.4}%
+\contentsline {subsection}{\numberline {7.4.1}Given Stage: \texttt {GivenImageFormat}}{65}{subsection.7.4.1}%
+\contentsline {subsection}{\numberline {7.4.2}When Stage: \texttt {WhenOpeningImage}}{66}{subsection.7.4.2}%
+\contentsline {subsection}{\numberline {7.4.3}Then Stage: \texttt {ThenImageFormatResult}}{66}{subsection.7.4.3}%
+\contentsline {subsection}{\numberline {7.4.4}Test Class: \texttt {ImageFormatBDDTest}}{67}{subsection.7.4.4}%
+\contentsline {section}{\numberline {7.5}Test Execution and Results}{67}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Benefits of BDD Approach}{67}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Integration with Continuous Integration}{68}{section.7.7}%
+\contentsline {chapter}{\numberline {8}Unit Testing Documentation}{69}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Feature Verification for Image Format Support}{69}{section.8.1}%
+\contentsline {subsection}{\numberline {8.1.1}Testing Framework and Dependencies}{69}{subsection.8.1.1}%
+\contentsline {subsubsection}{Maven Dependency - JUnit 4}{69}{section*.57}%
+\contentsline {subsubsection}{Additional Testing Libraries}{69}{section*.58}%
+\contentsline {subsection}{\numberline {8.1.2}Test Suite Overview}{70}{subsection.8.1.2}%
+\contentsline {subsection}{\numberline {8.1.3}Test Classes and Domain Logic Coverage}{70}{subsection.8.1.3}%
+\contentsline {subsubsection}{ImageFormatRegistryTest}{70}{section*.59}%
+\contentsline {subsubsection}{PngFormatProviderTest}{71}{section*.60}%
+\contentsline {subsubsection}{JpegFormatProviderTest}{72}{section*.61}%
+\contentsline {subsubsection}{ImageInputFormatTest}{73}{section*.62}%
+\contentsline {subsection}{\numberline {8.1.4}Testing Methodology}{74}{subsection.8.1.4}%
+\contentsline {subsubsection}{Single Code-Path Principle}{74}{section*.63}%
+\contentsline {subsubsection}{Best Case vs. Boundary Case Testing}{75}{section*.64}%
+\contentsline {subsubsection}{Use of Java Assertions for Invariants}{75}{section*.65}%
+\contentsline {subsubsection}{Test Execution and Results}{76}{section*.66}%
+\contentsline {subsection}{\numberline {8.1.5}Test Coverage by User Story Element}{76}{subsection.8.1.5}%
+\contentsline {subsection}{\numberline {8.1.6}Verification Summary}{76}{subsection.8.1.6}%
+\contentsline {chapter}{\numberline {9}Continuous Integration}{78}{chapter.9}%
+\contentsline {section}{\numberline {9.1}How CI was implemented}{78}{section.9.1}%
+\contentsline {subsection}{\numberline {9.1.1}CI Pipeline Structure}{78}{subsection.9.1.1}%
+\contentsline {subsection}{\numberline {9.1.2}GitHub Actions Workflow}{79}{subsection.9.1.2}%
+\contentsline {subsection}{\numberline {9.1.3}Benefits of CI Integration}{80}{subsection.9.1.3}%
+\contentsline {section}{\numberline {9.2}Git version control}{80}{section.9.2}%
+\contentsline {subsection}{\numberline {9.2.1}Repository Structure}{80}{subsection.9.2.1}%
+\contentsline {subsection}{\numberline {9.2.2}Commit Strategy}{81}{subsection.9.2.2}%
+\contentsline {subsection}{\numberline {9.2.3}GitFlow}{81}{subsection.9.2.3}%
+\contentsline {subsubsection}{GitFlow Workflow for Image Format Feature}{81}{section*.67}%
+\contentsline {subsubsection}{Branch Protection Rules}{82}{section*.68}%
+\contentsline {subsubsection}{Advantages of GitFlow for JHotDraw}{82}{section*.69}%
+\contentsline {subsection}{\numberline {9.2.4}Integration with CI}{83}{subsection.9.2.4}%
+\contentsline {chapter}{\numberline {10}Conclusion}{84}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Experience with Creating the Final Baseline}{84}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Merging Changes into the Baseline}{84}{section.10.2}%
+\contentsline {subsection}{\numberline {10.2.1}Incremental Integration Strategy}{84}{subsection.10.2.1}%
+\contentsline {subsection}{\numberline {10.2.2}Merge Conflicts and Resolution}{85}{subsection.10.2.2}%
+\contentsline {section}{\numberline {10.3}System Testing}{85}{section.10.3}%
+\contentsline {subsection}{\numberline {10.3.1}Unit Testing}{85}{subsection.10.3.1}%
+\contentsline {subsection}{\numberline {10.3.2}BDD Testing}{86}{subsection.10.3.2}%
+\contentsline {subsection}{\numberline {10.3.3}Integration Testing}{86}{subsection.10.3.3}%
+\contentsline {subsection}{\numberline {10.3.4}Regression Testing}{86}{subsection.10.3.4}%
+\contentsline {section}{\numberline {10.4}Reflection on What Went Well}{86}{section.10.4}%
+\contentsline {subsection}{\numberline {10.4.1}Effective Impact Analysis}{86}{subsection.10.4.1}%
+\contentsline {subsection}{\numberline {10.4.2}Refactoring Strategy}{87}{subsection.10.4.2}%
+\contentsline {subsection}{\numberline {10.4.3}SOLID Principles Application}{87}{subsection.10.4.3}%
+\contentsline {subsection}{\numberline {10.4.4}Comprehensive Testing}{87}{subsection.10.4.4}%
+\contentsline {subsection}{\numberline {10.4.5}Design Patterns}{87}{subsection.10.4.5}%
+\contentsline {section}{\numberline {10.5}Reflection on What Did Not Go Well}{87}{section.10.5}%
+\contentsline {subsection}{\numberline {10.5.1}Service Loader Configuration}{88}{subsection.10.5.1}%
+\contentsline {subsection}{\numberline {10.5.2}Test Environment Setup}{88}{subsection.10.5.2}%
+\contentsline {subsection}{\numberline {10.5.3}Documentation Lag}{88}{subsection.10.5.3}%
+\contentsline {subsection}{\numberline {10.5.4}Initial Overengineering}{88}{subsection.10.5.4}%
+\contentsline {section}{\numberline {10.6}Scope Management and Backlog}{89}{section.10.6}%
+\contentsline {subsection}{\numberline {10.6.1}Completed Features}{89}{subsection.10.6.1}%
+\contentsline {subsection}{\numberline {10.6.2}Deferred Features}{89}{subsection.10.6.2}%
+\contentsline {subsection}{\numberline {10.6.3}Scope Cuts}{89}{subsection.10.6.3}%
+\contentsline {section}{\numberline {10.7}Lessons Learned}{90}{section.10.7}%
+\contentsline {subsection}{\numberline {10.7.1}Technical Lessons}{90}{subsection.10.7.1}%
+\contentsline {subsection}{\numberline {10.7.2}Process Lessons}{90}{subsection.10.7.2}%
+\contentsline {subsection}{\numberline {10.7.3}Future Problem Avoidance}{90}{subsection.10.7.3}%
+\contentsline {section}{\numberline {10.8}Final Thoughts}{91}{section.10.8}%

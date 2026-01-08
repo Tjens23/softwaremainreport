@@ -1,0 +1,229 @@
+\chapter{Behavior-Driven Development Testing}
+
+\section{Introduction to BDD Testing}
+
+Behavior-Driven Development (BDD) is a software development methodology that extends Test-Driven Development (TDD) by writing test cases in a natural language that non-programmers can read.
+\noindent
+For the user story \textit{As a user, I want to be able to open various formats (PNG, JPEG) so I can work on top of my previous work}, BDD testing was implemented using the JGiven framework to automate Given-When-Then scenarios.
+
+\section{BDD Framework and Tools}
+
+The BDD implementation utilizes the following frameworks and libraries:
+
+\begin{itemize}
+    \item \textbf{JGiven 1.2.5}: A Java framework for BDD that provides fluent APIs for defining Given-When-Then scenarios in type-safe Java code.
+    \item \textbf{AssertJ 3.21.0}: A fluent assertion library that provides domain-specific assertions with readable error messages.
+    \item \textbf{AssertJ-Swing 3.17.1}: An extension of AssertJ for GUI testing, though the current implementation focuses on domain logic testing.
+    \item \textbf{JUnit 4.13.2}: The underlying test runner framework that executes the BDD scenarios.
+\end{itemize}
+
+\section{BDD Scenario Mapping}
+
+The user story was decomposed into eight distinct BDD scenarios that verify different aspects of the image format opening functionality:
+
+\subsection{Core User Scenarios}
+
+\begin{enumerate}
+    \item \textbf{User can open PNG image to work on previous work}
+    \begin{itemize}
+        \item \textit{Given} the image format registry is initialized
+        \item \textit{And} a PNG file extension
+        \item \textit{When} the user opens an image file
+        \item \textit{Then} the format should be supported
+        \item \textit{And} input formats should be available
+        \item \textit{And} the user can work on the image
+    \end{itemize}
+
+    \item \textbf{User can open JPEG image to work on previous work}
+    \begin{itemize}
+        \item \textit{Given} the image format registry is initialized
+        \item \textit{And} a JPEG file extension
+        \item \textit{When} the user opens an image file
+        \item \textit{Then} the format should be supported
+        \item \textit{And} input formats should be available
+        \item \textit{And} the user can work on the image
+    \end{itemize}
+
+    \item \textbf{User can open JPG image to work on previous work}
+    \begin{itemize}
+        \item \textit{Given} the image format registry is initialized
+        \item \textit{And} a JPG file extension
+        \item \textit{When} the user opens an image file
+        \item \textit{Then} the format should be supported
+        \item \textit{And} input formats should be available
+        \item \textit{And} the user can work on the image
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Edge Cases and System Behavior}
+
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item \textbf{System rejects unsupported image format}
+    \begin{itemize}
+        \item \textit{Given} the image format registry is initialized
+        \item \textit{And} an unsupported file extension (xyz)
+        \item \textit{When} the user checks if format is supported
+        \item \textit{Then} the format should not be supported
+    \end{itemize}
+
+    \item \textbf{PNG format is recognized regardless of case}
+    \begin{itemize}
+        \item \textit{Given} the image format registry is initialized
+        \item \textit{And} an uppercase file extension PNG
+        \item \textit{When} the user checks if format is supported
+        \item \textit{Then} the format should be supported
+    \end{itemize}
+
+    \item \textbf{JPEG format is recognized regardless of case}
+    \begin{itemize}
+        \item \textit{Given} the image format registry is initialized
+        \item \textit{And} an uppercase file extension JPEG
+        \item \textit{When} the user checks if format is supported
+        \item \textit{Then} the format should be supported
+    \end{itemize}
+
+    \item \textbf{System provides input formats for opening images}
+    \begin{itemize}
+        \item \textit{Given} the image format registry is initialized
+        \item \textit{When} the user requests input formats
+        \item \textit{Then} input formats should be available
+        \item \textit{And} at least 2 input formats exist
+    \end{itemize}
+
+    \item \textbf{System provides output formats for saving images}
+    \begin{itemize}
+        \item \textit{Given} the image format registry is initialized
+        \item \textit{When} the user requests output formats
+        \item \textit{Then} output formats should be available
+        \item \textit{And} at least 2 output formats exist
+    \end{itemize}
+\end{enumerate}
+
+\section{BDD Implementation Architecture}
+
+The BDD implementation follows JGiven's three-stage pattern, with each stage representing a different phase of the test scenario:
+
+\subsection{Given Stage: \texttt{GivenImageFormat}}
+
+The \texttt{GivenImageFormat} class extends \texttt{Stage<GivenImageFormat>} and is responsible for setting up the test preconditions. It maintains scenario state using the \texttt{@ScenarioState} annotation:
+
+\begin{itemize}
+    \item \texttt{ImageFigure prototype}: The figure prototype used for testing
+    \item \texttt{String fileExtension}: The file extension being tested
+\end{itemize}
+
+Key methods include:
+\begin{itemize}
+    \item \texttt{the\_image\_format\_registry\_is\_initialized()}: Initializes the test environment by creating an \texttt{ImageFigure} prototype
+    \item \texttt{a\_png\_file\_extension()}: Sets the file extension to png
+    \item \texttt{a\_jpeg\_file\_extension()}: Sets the file extension to jpeg
+    \item \texttt{a\_jpg\_file\_extension()}: Sets the file extension to jpg
+    \item \texttt{an\_unsupported\_file\_extension()}: Sets an unsupported extension xyz
+    \item \texttt{an\_uppercase\_file\_extension(String ext)}: Tests case-insensitive format recognition
+\end{itemize}
+
+\subsection{When Stage: \texttt{WhenOpeningImage}}
+
+The \texttt{WhenOpeningImage} class extends \texttt{Stage<WhenOpeningImage>} and executes the actions under test. It accesses the scenario state from the Given stage and produces new state for the Then stage:
+
+\begin{itemize}
+    \item Input state: \texttt{prototype}, \texttt{fileExtension}
+    \item Output state: \texttt{formatSupported}, \texttt{inputFormats}, \texttt{outputFormats}
+\end{itemize}
+
+Key methods include:
+\begin{itemize}
+    \item \texttt{the\_user\_checks\_if\_format\_is\_supported()}: Calls \texttt{ImageFormatRegistry.isFormatSupported()} to verify format support
+    \item \texttt{the\_user\_requests\_input\_formats()}: Calls \texttt{ImageFormatRegistry.createInputFormats()} to retrieve available input formats
+    \item \texttt{the\_user\_requests\_output\_formats()}: Calls \texttt{ImageFormatRegistry.createOutputFormats()} to retrieve available output formats
+    \item \texttt{the\_user\_opens\_an\_image\_file()}: Simulates the complete user workflow of checking format support and retrieving input formats
+\end{itemize}
+
+\subsection{Then Stage: \texttt{ThenImageFormatResult}}
+
+The \texttt{ThenImageFormatResult} class extends \texttt{Stage<ThenImageFormatResult>} and performs assertions on the results using AssertJ's fluent assertion API. It verifies the scenario state produced by the When staged:
+
+\begin{itemize}
+    \item \texttt{formatSupported}: Boolean indicating whether the format is supported
+    \item \texttt{inputFormats}: List of available input formats
+    \item \texttt{outputFormats}: List of available output formats
+\end{itemize}
+
+Key assertions include:
+\begin{itemize}
+    \item \texttt{the\_format\_should\_be\_supported()}: Asserts that \texttt{formatSupported} is true
+    \item \texttt{the\_format\_should\_not\_be\_supported()}: Asserts that \texttt{formatSupported} is false
+    \item \texttt{input\_formats\_should\_be\_available()}: Asserts that input formats list is not null and not empty
+    \item \texttt{output\_formats\_should\_be\_available()}: Asserts that output formats list is not null and not empty
+    \item \texttt{at\_least\_\$\_input\_formats\_exist(int count)}: Asserts minimum number of input formats
+    \item \texttt{at\_least\_\$\_output\_formats\_exist(int count)}: Asserts minimum number of output formats
+    \item \texttt{the\_user\_can\_work\_on\_the\_image()}: Composite assertion verifying both format support and format availability
+\end{itemize}
+
+All assertions use AssertJ's \texttt{as()} method to provide descriptive failure messages, improving test maintainability and debugging.
+
+\subsection{Test Class: \texttt{ImageFormatBDDTest}}
+
+The \texttt{ImageFormatBDDTest} class extends \texttt{ScenarioTest<GivenImageFormat, WhenOpeningImage, ThenImageFormatResult>}, binding the three stages together. Each test method follows the Given-When-Then structure using JGiven's fluent API with \texttt{given()}, \texttt{when()}, and \texttt{then()} methods, connected with \texttt{and()} for readability.
+
+\section{Test Execution and Results}
+
+All eight BDD scenarios execute successfully, as shown in Table~\ref{tab:bdd-results}.
+
+\begin{table}[ht]
+    \centering
+    \caption{BDD Test Execution Results}
+    \label{tab:bdd-results}
+    \begin{tabular}{|l|c|c|c|c|}
+        \hline
+        \textbf{Test Scenario} & \textbf{Result} & \textbf{Time (s)} \\
+        \hline
+        User can open PNG image & PASS & < 0.1 \\
+        \hline
+        User can open JPEG image & PASS & < 0.1 \\
+        \hline
+        User can open JPG image & PASS & < 0.1 \\
+        \hline
+        System rejects unsupported format & PASS & < 0.1 \\
+        \hline
+        PNG format case-insensitive & PASS & < 0.1 \\
+        \hline
+        JPEG format case-insensitive & PASS & < 0.1 \\
+        \hline
+        System provides input formats & PASS & < 0.1 \\
+        \hline
+        System provides output formats & PASS & < 0.1 \\
+        \hline
+        \textbf{Total} & \textbf{8/8} & \textbf{0.441} \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Benefits of BDD Approach}
+
+The BDD implementation provides several advantages:
+
+\begin{enumerate}
+    \item \textbf{Living Documentation}: The test scenarios serve as executable specifications that document the system behavior in a human-readable format.
+
+    \item \textbf{Traceability}: Each BDD scenario directly maps to the user story, ensuring that acceptance criteria are testable and verified.
+
+    \item \textbf{Collaboration}: The Given-When-Then format facilitates communication between developers, testers, and business stakeholders.
+
+    \item \textbf{Regression Prevention}: Automated scenarios ensure that the image opening functionality continues to work correctly as the codebase evolves.
+
+    \item \textbf{Behavior Focus}: Tests focus on system behavior from the user's perspective rather than implementation details, making them more resilient to refactoring.
+
+    \item \textbf{Comprehensive Coverage}: The eight scenarios cover the main success path, alternative file extensions (jpg vs jpeg), error handling, case sensitivity, and system capabilities.
+\end{enumerate}
+
+\section{Integration with Continuous Integration}
+
+The BDD tests are integrated into the Maven build lifecycle and can be executed using:
+
+\begin{verbatim}
+mvn test -Dtest=ImageFormatBDDTest
+\end{verbatim}
+
+This allows the tests to run automatically in continuous integration pipelines, providing immediate feedback when changes affect the image opening functionality.
